@@ -18,7 +18,7 @@ Pick a layout, give it your text and pictures, and export a PDF for the print sh
 
 <br>
 
-<img src="docs/img/preview.webp" alt="Print: a text becomes a magazine, gets its pictures, changes its look and goes to the PDF window">
+<img src="docs/img/preview.webp" alt="Print: pictures dropped on a magazine, then the same pages with another look">
 
 </div>
 
@@ -40,7 +40,7 @@ Pick a layout, give it your text and pictures, and export a PDF for the print sh
 - **Change the look later.** Another layout can go on what you already have, with its text and pictures.
 - Running heads with the title of the book and the name of the chapter, left out on empty pages and where a chapter starts; chapters that start on a right-hand page; drop caps.
 
-<img src="docs/img/spread.jpg" alt="A magazine spread in Ladle, with a picture over two columns and text around a quotation">
+<img src="docs/img/spread.jpg" alt="A magazine spread in Ladle: a full-page picture beside the opening of an article">
 
 ## Working on the pages
 
