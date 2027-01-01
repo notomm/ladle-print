@@ -1,7 +1,7 @@
 {
   "id": "ladle-print",
   "name": "Print",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "A workspace for books and magazines: twelve ready-made layouts, spreads, parent pages, columns, a baseline grid, text that flows from frame to frame, paragraph, character and GREP styles, print-ready PDF, and InDesign's .idml files. Nothing from it goes into the Godot and Unreal exports.",
   "author": "The Kitchen Suite contributors",
   "main": "main.js",

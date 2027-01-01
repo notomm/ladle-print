@@ -8,7 +8,7 @@
 Pick a layout, give it your text and pictures, and export a PDF for the print shop.
 
 [![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0--or--later-9a6fe0?style=flat-square)](LICENSE)
-![Version](https://img.shields.io/badge/version-1.1.0-9a6fe0?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.1.1-9a6fe0?style=flat-square)
 ![For Ladle](https://img.shields.io/badge/for-Ladle%201.0.0--beta.11%20or%20newer-555?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-English%20·%20Italiano-555?style=flat-square)
 

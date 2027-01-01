@@ -8106,6 +8106,7 @@ __export(export_exports, {
   DEFAULTS: () => DEFAULTS,
   boardSheets: () => boardSheets,
   check: () => check,
+  infoLine: () => infoLine,
   layoutSheets: () => layoutSheets,
   makePdf: () => makePdf,
   paintSheets: () => paintSheets,
@@ -9017,6 +9018,32 @@ async function makePdf(sheets, o, step = () => {
   step(1);
   return { bytes: pdf.save(refs, { Title: str(title), Creator: "(Ladle)", Producer: "(Print for Ladle)", CreationDate: day, ModDate: day, Trapped: "/False" }, root), notes, pages: refs.length };
 }
+function infoLine(parts, room, width) {
+  const place2 = (P10, size) => {
+    const out = [];
+    let k = 0;
+    for (const [a, b] of room) {
+      let t = "";
+      while (k < P10.length && width(t ? `${t} \xB7 ${P10[k]}` : P10[k]) * size <= b - a) {
+        t = t ? `${t} \xB7 ${P10[k]}` : P10[k];
+        k++;
+      }
+      if (t) out.push({ t, x: a, size });
+    }
+    return k === P10.length ? out : null;
+  };
+  for (let P10 = parts.filter(Boolean); P10.length; P10 = P10.slice(0, -1)) {
+    for (const size of [6, 5.5, 5, 4.5, 4]) {
+      const r = place2(P10, size);
+      if (r) return r;
+    }
+    for (let n = [...P10[0]].length - 1; n >= 6; n--) {
+      const r = place2([[...P10[0]].slice(0, n).join("").trimEnd() + "\u2026", ...P10.slice(1)], 4.5);
+      if (r) return r;
+    }
+  }
+  return [];
+}
 function drawMarks2(pg, s, o, { m, off, len, cmyk, pdf, lato, n, all: all3, prof }) {
   pdf.allInk ||= pdf.add("[/Separation /All /DeviceCMYK << /FunctionType 2 /Domain [0 1] /N 1 /C0 [0 0 0 0] /C1 [1 1 1 1] >>]");
   pg.all = pdf.allInk;
@@ -9037,14 +9064,17 @@ function drawMarks2(pg, s, o, { m, off, len, cmyk, pdf, lato, n, all: all3, prof
     C.forEach((c, i) => pg.put(`q ${cmyk(c)} ${f(m + 8 + i * w)} ${f(m + s.h + off + 4)} ${f(w)} ${f(w)} re f Q`));
   }
   if (o.info && lato) {
-    let x = m + 8;
-    const t = `${o.title} \xB7 ${s.name || n} \xB7 ${n}/${all3} \xB7 ${(/* @__PURE__ */ new Date()).toLocaleDateString()} \xB7 ${prof.name}`, G = lato.shape(t).map((q) => {
-      const r = { g: q.g, x, y: m - off - 6, t: q.t };
-      x += q.adv * 6;
-      return r;
-    });
+    const x0 = m + 8, x1 = m + s.w - 8, mid = m + s.w / 2, room = o.register ? [[x0, mid - 11], [mid + 11, x1]] : [[x0, x1]], run = infoLine([o.title, s.name || String(n), `${n}/${all3}`, (/* @__PURE__ */ new Date()).toLocaleDateString(), prof.name], room, (t) => lato.shape(t).reduce((w, q) => w + q.adv, 0));
     pg.put(`q ${cmyk([0, 0, 0, 100])}`);
-    pg.text(lato, 6, G.map((g) => ({ ...g, y: -g.y })), [1, 0, 0, -1, 0, 0]);
+    for (const r of run) {
+      let x = r.x;
+      const G = lato.shape(r.t).map((q) => {
+        const g = { g: q.g, x, y: -(m - off - 6), t: q.t };
+        x += q.adv * r.size;
+        return g;
+      });
+      pg.text(lato, r.size, G, [1, 0, 0, -1, 0, 0]);
+    }
     pg.put("Q");
   }
 }
