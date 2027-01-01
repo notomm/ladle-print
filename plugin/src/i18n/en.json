@@ -408,5 +408,19 @@
  "quiet_blank": "Not on empty ones",
  "quiet_yes": "Nor where a chapter starts",
  "ins_title": "Insert the title of the book",
- "ins_chap": "Insert the name of the chapter"
+ "ins_chap": "Insert the name of the chapter",
+ "g_menu": "Paper size and bleed…",
+ "g_tip": "Bleed line. Right-click: size on paper and bleed",
+ "g_title": "{name} on paper",
+ "g_w": "Width (mm)",
+ "g_h": "Height (mm)",
+ "g_inside": "The bleed is part of the painting",
+ "g_out": "{w} × {h} mm · bleed {b} mm",
+ "g_in": "cut to {w} × {h} mm · bleed {b} mm inside",
+ "g_small": "This is too small for that bleed",
+ "g_none": "Open an artboard or a painting first",
+ "g_ppi": "{n} ppi at this size. For 300 ppi it needs {w} × {h} px.",
+ "g_px": "{b} mm of bleed are {n} px here. Let everything that touches the edge go on to the red line.",
+ "x_inside": "The bleed is part of the painting",
+ "g_line": "Show the bleed"
 }

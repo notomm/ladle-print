@@ -8,7 +8,7 @@
 Pick a layout, give it your text and pictures, and export a PDF for the print shop.
 
 [![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0--or--later-9a6fe0?style=flat-square)](LICENSE)
-![Version](https://img.shields.io/badge/version-1.0.0-9a6fe0?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.1.0-9a6fe0?style=flat-square)
 ![For Ladle](https://img.shields.io/badge/for-Ladle%201.0.0--beta.11%20or%20newer-555?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-English%20·%20Italiano-555?style=flat-square)
 
@@ -58,6 +58,7 @@ https://github.com/user-attachments/assets/0d69390b-3343-4bed-9f61-709ee37caf70
 - Picture frames for files, Ladle artboards (live) and paintings, with the real resolution in ppi.
 - **Keep lines together**: a paragraph never leaves one line alone at the top or bottom of a column; *Stay with the next* keeps a heading with its text. Both are on the paragraph and in its style.
 - **Export print PDF…** (File menu, in every workspace): the layout, artboards or paintings, for a print shop (PDF/X-4, CMYK) or for the screen (RGB). Bleed, slug, cut and register marks, colour bars, page ranges, facing pages together. Letters stay text and shapes stay shapes; only what a PDF cannot draw (shadows, shaders, patterns) becomes a picture, and the window says so. Before you export, a list shows text that does not fit, missing and low-resolution pictures, things that end at the cut and more than 300% of ink; click a line to go there.
+- **The bleed in Vector and Raster**: a red line around the artboard, or inside the painting where the paper is cut, at the size it has on paper. The button is beside the rulers and the grid, at the bottom right.
 - Colours go through an ink profile on the pages and in the file: FOGRA39 (coated) comes with it, and the one your print shop asks for (`.icc`) can be loaded.
 - The page number (right-click while writing), preview (`W`), undo with Ladle's own.
 
@@ -99,5 +100,6 @@ The code is in [`plugin/`](plugin): run the commands from there. The manual is i
 | `src/presets.js`, `presetui.js`, `fill.js` | The ready-made layouts (no DOM); the gallery; pages for a text |
 | `src/idml.js`, `import.js` | InDesign files: reading them, then finding pictures and fonts |
 | `src/view.js`, `panels.js`, `styles.js`, `print.js` | The pasteboard; the panels; the styles; everything together |
+| `src/paper.js`, `guide.js` | Size on paper and bleed of artboards and paintings; the red line on Ladle's canvases |
 
 Licence: GPL-3.0-or-later. Other parts: [THIRD_PARTY.md](plugin/THIRD_PARTY.md).

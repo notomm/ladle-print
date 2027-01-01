@@ -408,5 +408,19 @@
  "quiet_blank": "Non su quelle vuote",
  "quiet_yes": "Né dove comincia un capitolo",
  "ins_title": "Inserisci il titolo del libro",
- "ins_chap": "Inserisci il nome del capitolo"
+ "ins_chap": "Inserisci il nome del capitolo",
+ "g_menu": "Misura su carta e abbondanza…",
+ "g_tip": "Linea dell'abbondanza. Clic destro: misura su carta e abbondanza",
+ "g_title": "{name} su carta",
+ "g_w": "Larghezza (mm)",
+ "g_h": "Altezza (mm)",
+ "g_inside": "L'abbondanza fa parte del dipinto",
+ "g_out": "{w} × {h} mm · abbondanza {b} mm",
+ "g_in": "tagliato a {w} × {h} mm · abbondanza {b} mm all'interno",
+ "g_small": "È troppo piccolo per questa abbondanza",
+ "g_none": "Prima apri un'artboard o un dipinto",
+ "g_ppi": "{n} ppi a questa misura. Per 300 ppi servono {w} × {h} px.",
+ "g_px": "Qui {b} mm di abbondanza sono {n} px. Fai arrivare alla linea rossa tutto quello che tocca il bordo.",
+ "x_inside": "L'abbondanza fa parte del dipinto",
+ "g_line": "Mostra l'abbondanza"
 }
