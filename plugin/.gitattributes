@@ -1,0 +1,4 @@
+* text=auto eol=lf
+main.js -text
+print.js -text
+*.txt -text

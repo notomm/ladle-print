@@ -1,0 +1,10 @@
+// SPDX-FileCopyrightText: 2027 Tommaso Monaco and the Kitchen Suite contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Where words can be divided: Liang's method with the patterns of the TeX community (hyph/). A language is read the first time it is used.
+const LANG = new Map(); let ready = () => { }, read = null; export const LANGS = ['it', 'en-us', 'en-gb', 'es', 'fr', 'de', 'pt'];
+export const initHyphens = (reader, f) => { read = reader; ready = f; };
+export function learn(lang, t) { const [m, pats, ex = ''] = t.split('\n'), [l, r] = m.split(' ').map(Number), P = new Map(), E = new Map(); let long = 0; for (const p of pats.split(' ')) { if (!p) continue; const k = p.replace(/\d/g, ''), v = []; let i = 0; for (const c of p) if (/\d/.test(c)) v[i] = +c; else i++; P.set(k, v); long = Math.max(long, k.length); } for (const w of ex.split(' ')) if (w) E.set(w.replace(/-/g, ''), [...w.matchAll(/-/g)].map((q, i) => q.index - i)); LANG.set(lang, { l, r, P, E, long, seen: new Map() }); }
+function load(lang) { LANG.set(lang, null); read(lang).then((t) => { learn(lang, t); ready(); }).catch((e) => console.warn('hyphens', lang, e)); }
+function word(L, w) { let r = L.seen.get(w); if (r) return r; const q = L.E.get(w); if (q) r = q; else { const s = `.${w}.`, V = new Uint8Array(s.length + 1); for (let i = 0; i < s.length; i++) for (let n = 1; n <= L.long && i + n <= s.length; n++) { const v = L.P.get(s.substr(i, n)); if (v) for (const k in v) if (v[k] > V[i + +k]) V[i + +k] = v[k]; } r = []; for (let i = L.l; i <= w.length - L.r; i++) if (V[i + 1] & 1) r.push(i); } if (L.seen.size > 50000) L.seen.clear(); L.seen.set(w, r); return r; }
+/** letters of a text before which it can be divided; soft hyphens always count */
+export function breaks(text, lang) { const S = new Set(); for (let i = text.indexOf('\u00AD'); i >= 0; i = text.indexOf('\u00AD', i + 1)) S.add(i + 1); if (lang && !LANG.has(lang)) load(lang); const L = lang && LANG.get(lang); if (L) for (const m of text.matchAll(/[\p{L}\p{M}]{5,}/gu)) { const w = m[0].toLowerCase(); if (w.length === m[0].length) for (const k of word(L, w)) S.add(m.index + k); } return S.size ? S : null; }

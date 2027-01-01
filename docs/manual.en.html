@@ -1,0 +1,53 @@
+<h1>Print for Ladle</h1>
+<p>A workspace for books and magazines. Choose a layout, put your text and pictures in it, and export a PDF for the print shop. Artboards and paintings from the same project can go on the pages.</p>
+<p>Open it with the <b>Print</b> tab.</p>
+
+<h2>Start from a ready-made layout</h2>
+<figure><img src="img/gallery.jpg" alt="The list of ready-made layouts, six books and six magazines"></figure>
+<ol><li>Choose a layout. The pictures show its real pages; double-click one to use it at once.</li><li>Write the <b>Title</b> and the <b>Author</b>, and choose the <b>Language</b>, which decides how words are divided.</li><li>If you already have the text, press <b>Choose a file…</b>: Word (.docx), Markdown, HTML or plain text.</li><li>Press <b>Use it</b>.</li></ol>
+<p>Your text takes the place of the sample, and Print makes as many pages as it needs. Headings in Word or Markdown become headings here. In plain text, a line like <i>Chapter 1</i> or <i>Prologue</i> becomes one too.</p>
+<table><tr><th>Books</th><th>Magazines and more</th></tr><tr><td><b>Novel</b>: chapters start on a right-hand page, with a drop cap</td><td><b>Magazine</b>: cover, contents, editorial, news and a long feature in three columns</td></tr><tr><td><b>Pocket book</b>: small, compact, bold chapter titles</td><td><b>Culture journal</b>: two columns, large headlines, a lot of space</td></tr><tr><td><b>Essay</b>: three levels of headings, quotations, lists, notes</td><td><b>Newsletter</b>: four A4 pages</td></tr><tr><td><b>Poetry</b>: one poem to a page, lines stay as you wrote them</td><td><b>Zine</b>: eight A5 pages in two bright colours</td></tr><tr><td><b>Handbook</b>: a wide margin for pictures and captions</td><td><b>Catalogue</b>: four products to a page</td></tr><tr><td><b>Picture book</b>: square, with full-page pictures</td><td><b>Photo book</b>: large square pages, small captions</td></tr></table>
+<h3>Change your mind later</h3>
+<p>In the <b>Layout</b> panel, with nothing selected:</p>
+<ul><li><b>Change the text…</b> exchanges the whole text of the book for another file. Changes you made to the old text are lost; Undo brings them back.</li><li><b>Ready-made layouts…</b> then <b>Give this look to the layout I have</b> keeps your text and pictures and changes the size, the margins, the styles and the running heads.</li></ul>
+<p>For pages of your own, press <b>Blank pages…</b> and set the size, margins and columns.</p>
+
+<h2>Pages</h2>
+<figure><img src="img/novel.jpg" alt="Two facing pages of a novel with the title and the chapter at the top"></figure>
+<p>The <b>Pages</b> panel shows them all. Click one to go there, drag it to move it, right-click for more. Hold <kbd>Shift</kbd> or <kbd>Ctrl</kbd> to choose several.</p>
+<h3>Parent pages</h3>
+<p>What is on a parent page appears on every page that uses it: page numbers, running heads, lines. Click <b>A</b> to edit it, and drag it onto a page to use it there. To change one of its things on a single page, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+click it on that page.</p>
+<p>Margins and columns belong to the parent too. You find them in the <b>Layout</b> panel when nothing is selected.</p>
+<h3>Page numbers, title and chapter</h3>
+<p>While you write on a parent page, right-click and choose <b>Insert the page number</b>, <b>Insert the title of the book</b> or <b>Insert the name of the chapter</b>. The title is the one in the <b>Layout</b> panel. The chapter is the last heading whose style has <b>Its text is the chapter's name</b> ticked.</p>
+<p>Select a frame on a parent page and use <b>On the pages</b> to leave it out on empty pages, or also where a chapter starts.</p>
+
+<h2>Text</h2>
+<ul><li>Draw a frame with the text tool (<kbd>T</kbd>) and write. Double-click a frame to write in it.</li><li>Paste a long text on a page and Print adds the pages it needs. Bold, italics and headings from Word or a web page are kept.</li><li>The small square at the bottom right of a frame turns into a red <b>+</b> when the text doesn't fit. Click it, then click or draw another frame to go on there. Or right-click the frame and choose <b>Add pages until the text fits</b>.</li></ul>
+<h3>Styles</h3>
+<figure><img src="img/style.jpg" alt="The window of a paragraph style, with drop cap and column settings"></figure>
+<p>A style holds the look of a kind of text. Click one in the <b>Styles</b> panel to use it. Click its pencil to change it: the pages change while you do. A <b>+</b> beside a style means that the text was changed by hand; <b>Clear</b> takes those changes away.</p>
+<table><tr><td><b>Based on</b></td><td>It takes everything it doesn't say itself from another style. What it does say is coloured; click the × to give it up.</td></tr><tr><td><b>No line alone</b></td><td>A paragraph never leaves a single line at the top or bottom of a column.</td></tr><tr><td><b>Stay with the next paragraph</b></td><td>For headings.</td></tr><tr><td><b>Starts</b></td><td>In the next column, in the next frame, or on the next right-hand page.</td></tr><tr><td><b>Drop cap</b></td><td>How many lines high the first letter is.</td></tr><tr><td><b>GREP</b></td><td>Everything that matches a pattern gets a character style by itself. <code>\d+</code> is every number.</td></tr><tr><td><b>Nested styles</b></td><td>A character style for the first letters, words or sentence of every paragraph.</td></tr></table>
+<p>For other typefaces, choose <b>Fonts of this computer…</b> at the end of the font list. They are copied into the project.</p>
+
+<h2>Pictures</h2>
+<figure><img src="img/magazine.jpg" alt="A magazine spread: a picture over two columns, text around a quotation"></figure>
+<p>Select a picture frame and press <b>Place a picture…</b>, or drop a file on it. <b>From Ladle</b> puts in an artboard or a painting; when you change it in its own workspace, the page changes too. Double-click the frame to move the picture inside it.</p>
+<p>The panel says how sharp the picture is at this size. For print, 300 ppi is good and 200 is the least.</p>
+<p>With <b>Text around it</b>, text on the same page makes room for a frame. It works for text frames too, for example a quotation in the middle of a column.</p>
+
+<h2>InDesign files</h2>
+<p>Choose <b>File ▸ Open an InDesign file…</b>, or drop the file on Ladle. Print reads <b>.idml</b>. A list then tells you what looks different.</p>
+<ul><li>Only InDesign can open an <b>.indd</b>. Ask for <b>File ▸ Save a Copy… ▸ InDesign Markup (IDML)</b>.</li><li>For the pictures, ask for <b>File ▸ Package…</b> and open the .idml in that folder. <b>Choose the pictures…</b> finds missing ones by their name.</li><li>Tables become text with tabs, and gradients one colour. Effects and text on a path are left out. TIFF, EPS and PDF pictures can't be shown: save them as PNG, JPEG or PSD with the same name.</li></ul>
+
+<h2>A PDF for printing</h2>
+<figure><img src="img/pdf.jpg" alt="The window for the PDF, with cut marks, ink profile and the list of things to check"></figure>
+<ol><li>Choose <b>File ▸ Export print PDF…</b>. It is there in every workspace, for artboards and paintings too.</li><li>Read the <b>Check</b> list. Click a line to go to that place. Red ones are mistakes, for example text that doesn't fit.</li><li>Choose <b>A print shop (PDF/X-4, CMYK)</b>, or <b>The screen (RGB)</b> for a file to send or read.</li><li>Press <b>Export</b>.</li></ol>
+<p>Ask your print shop for three things: the <b>bleed</b> (usually 3 mm), the <b>ink profile</b>, and whether they want <b>cut marks</b>. If they send you an .icc file, choose <b>Load an .icc file…</b>. Pictures and colours that reach the edge of the page have to go on into the bleed, up to the red line.</p>
+<p>A booklet folded and stapled needs a number of pages you can divide by four.</p>
+
+<h2>Keys</h2>
+<table><tr><td><kbd>V</kbd> <kbd>T</kbd> <kbd>F</kbd> <kbd>R</kbd> <kbd>O</kbd> <kbd>L</kbd> <kbd>H</kbd></td><td>Select, text, picture, rectangle, ellipse, line, hand</td></tr><tr><td><kbd>W</kbd></td><td>Preview without guides</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>'</kbd></td><td>Baseline grid</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>0</kbd></td><td>The whole page</td></tr><tr><td><kbd>Alt</kbd>+drag</td><td>Copy</td></tr><tr><td><kbd>Ctrl</kbd> while dragging</td><td>No snapping</td></tr><tr><td><kbd>Shift</kbd>+<kbd>Enter</kbd></td><td>New line in the same paragraph</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>B</kbd>, <kbd>Ctrl</kbd>+<kbd>I</kbd></td><td>Bold, italics</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td><td>Paste without formatting</td></tr></table>
+
+<h2>If something is wrong</h2>
+<table><tr><td>There is no <b>Print</b> tab</td><td>Turn the plug-in on in <b>Preferences ▸ Plug-ins</b> and reload Ladle.</td></tr><tr><td>Letters look different on another computer</td><td>The font isn't in the project. Choose it again with <b>Fonts of this computer…</b>.</td></tr><tr><td>Colours look duller than in Ladle</td><td>That is how they print. Ink can't show some of the colours a screen can.</td></tr><tr><td>A blank page appears before a chapter</td><td>The chapter starts on a right-hand page. In the style <b>Heading 1</b>, set <b>Starts</b> to <b>In the next frame</b>.</td></tr><tr><td>The plug-in is off or removed</td><td>The project still opens and the pages stay in the file. Turn it on again and they are back.</td></tr></table>
