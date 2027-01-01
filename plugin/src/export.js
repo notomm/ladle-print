@@ -38,12 +38,20 @@ export async function makePdf(sheets, o, step = () => { }) {
   const u = new TextEncoder().encode(xmp.replace('\xEF\xBB\xBF', '\uFEFF')), meta = pdf.add({ d: `<< /Type /Metadata /Subtype /XML /Length ${u.length} >>`, s: u }); root += `/Metadata ${meta} 0 R`;
   if (o.press) { const icc = await pdf.stream('/N 4 /Alternate /DeviceCMYK', prof.bytes), id = /fogra\s?-?(\d+)/i.exec(prof.name); root += ` /OutputIntents [<< /Type /OutputIntent /S /GTS_PDFX /OutputConditionIdentifier ${str(id ? 'FOGRA' + id[1] : 'Custom')} ${id ? '/RegistryName (http://www.color.org) ' : ''}/Info ${str(prof.name)} /OutputCondition ${str(prof.name)} /DestOutputProfile ${icc} 0 R >>]`; }
   step(1); return { bytes: pdf.save(refs, { Title: str(title), Creator: '(Ladle)', Producer: '(Print for Ladle)', CreationDate: day, ModDate: day, Trapped: '/False' }, root), notes, pages: refs.length }; }
+/** the line of words in the room there is: room = [[from, to], …], the stretches beside the register mark; width(t) at size 1 → [{ t, x, size }].
+    Smaller when it has to be; then the name gets shorter, and what still doesn't fit is left out from the end */
+export function infoLine(parts, room, width) {
+  const place = (P, size) => { const out = []; let k = 0; for (const [a, b] of room) { let t = ''; while (k < P.length && width(t ? `${t} · ${P[k]}` : P[k]) * size <= b - a) { t = t ? `${t} · ${P[k]}` : P[k]; k++; } if (t) out.push({ t, x: a, size }); } return k === P.length ? out : null; };
+  for (let P = parts.filter(Boolean); P.length; P = P.slice(0, -1)) { for (const size of [6, 5.5, 5, 4.5, 4]) { const r = place(P, size); if (r) return r; } for (let n = [...P[0]].length - 1; n >= 6; n--) { const r = place([[...P[0]].slice(0, n).join('').trimEnd() + '…', ...P.slice(1)], 4.5); if (r) return r; } }
+  return [];
+}
 /** cut marks, register marks, colour bars and a line of words, outside the page. Register colour = every ink at once */
 function drawMarks(pg, s, o, { m, off, len, cmyk, pdf, lato, n, all, prof }) {
   pdf.allInk ||= pdf.add('[/Separation /All /DeviceCMYK << /FunctionType 2 /Domain [0 1] /N 1 /C0 [0 0 0 0] /C1 [1 1 1 1] >>]'); pg.all = pdf.allInk; const A = [m, m + s.w], B = [m, m + s.h], L = []; for (const x of A) L.push([x, m - off - len, x, m - off], [x, m + s.h + off, x, m + s.h + off + len]); for (const y of B) L.push([m - off - len, y, m - off, y], [m + s.w + off, y, m + s.w + off + len, y]); pg.put('q /All CS 1 SCN /All cs 1 scn 0.25 w'); const line = (q) => pg.put(`${q.slice(0, 2).map(f).join(' ')} m ${q.slice(2).map(f).join(' ')} l S`); L.forEach(line);
   if (o.register) for (const [x, y] of [[m + s.w / 2, m - off - 8], [m + s.w / 2, m + s.h + off + 8], [m - off - 8, m + s.h / 2], [m + s.w + off + 8, m + s.h / 2]]) { pg.put(words(oval(x - 3.5, y - 3.5, 7, 7)) + ' S'); line([x - 6.5, y, x + 6.5, y]); line([x, y - 6.5, x, y + 6.5]); } pg.put('Q');
   if (o.bars) { const C = [[100, 0, 0, 0], [0, 100, 0, 0], [0, 0, 100, 0], [0, 0, 0, 100], [100, 100, 0, 0], [0, 100, 100, 0], [100, 0, 100, 0], [50, 0, 0, 0], [0, 50, 0, 0], [0, 0, 50, 0], [0, 0, 0, 50]], w = Math.min(11, (s.w / 2 - 30) / C.length); C.forEach((c, i) => pg.put(`q ${cmyk(c)} ${f(m + 8 + i * w)} ${f(m + s.h + off + 4)} ${f(w)} ${f(w)} re f Q`)); }
-  if (o.info && lato) { let x = m + 8; const t = `${o.title} · ${s.name || n} · ${n}/${all} · ${new Date().toLocaleDateString()} · ${prof.name}`, G = lato.shape(t).map((q) => { const r = { g: q.g, x, y: m - off - 6, t: q.t }; x += q.adv * 6; return r; }); pg.put(`q ${cmyk([0, 0, 0, 100])}`); pg.text(lato, 6, G.map((g) => ({ ...g, y: -g.y })), [1, 0, 0, -1, 0, 0]); pg.put('Q'); }
+  if (o.info && lato) { const x0 = m + 8, x1 = m + s.w - 8, mid = m + s.w / 2, room = o.register ? [[x0, mid - 11], [mid + 11, x1]] : [[x0, x1]], run = infoLine([o.title, s.name || String(n), `${n}/${all}`, new Date().toLocaleDateString(), prof.name], room, (t) => lato.shape(t).reduce((w, q) => w + q.adv, 0));
+    pg.put(`q ${cmyk([0, 0, 0, 100])}`); for (const r of run) { let x = r.x; const G = lato.shape(r.t).map((q) => { const g = { g: q.g, x, y: -(m - off - 6), t: q.t }; x += q.adv * r.size; return g; }); pg.text(lato, r.size, G, [1, 0, 0, -1, 0, 0]); } pg.put('Q'); }
 }
 
 // ---------------------------------------------------------------- pictures

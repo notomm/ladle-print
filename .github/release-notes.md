@@ -1,4 +1,6 @@
-**New: see the bleed while you draw.** In Vector, a red line around the artboard shows how far to let things run over the edge. In Raster, the line inside the painting shows where the paper is cut. The button is at the bottom right of Ladle, next to the rulers and the grid.
+**Fixed in 1.1.1:** on small pages, like a business card, the line with the file name in the PDF no longer runs over the register mark.
+
+**New in 1.1: see the bleed while you draw.** In Vector, a red line around the artboard shows how far to let things run over the edge. In Raster, the line inside the painting shows where the paper is cut. The button is at the bottom right of Ladle, next to the rulers and the grid.
 
 - **Paper size for each artboard and painting:** *File ▸ Paper size and bleed…*. The PDF window uses the same sizes, so different formats can go in one PDF
 - **Paintings can hold their own bleed,** and are cut at the line in the PDF
