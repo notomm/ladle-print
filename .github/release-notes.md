@@ -1,3 +1,8 @@
+**New: see the bleed while you draw.** In Vector, a red line around the artboard shows how far to let things run over the edge. In Raster, the line inside the painting shows where the paper is cut. The button is at the bottom right of Ladle, next to the rulers and the grid.
+
+- **Paper size for each artboard and painting:** *File ▸ Paper size and bleed…*. The PDF window uses the same sizes, so different formats can go in one PDF
+- **Paintings can hold their own bleed,** and are cut at the line in the PDF
+
 Print: a workspace for books and magazines, inside Ladle.
 
 - **Twelve ready-made layouts:** novel, essay, poetry, magazine, zine, photo book and more. Give it your text and it makes the pages

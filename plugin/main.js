@@ -1,3 +1,157 @@
+// src/guide.js
+import { P as P2, piece, on } from "/js/core/doc.js";
+import { V } from "/js/canvas.js";
+import { S, painting } from "/js/rasterui.js";
+import { wsDef, currentWs } from "/js/layout.js";
+import { on as aid, R as RULER } from "/js/viewaids.js";
+import { $, $$, esc } from "/js/ui.js";
+
+// src/paper.js
+import { P, checkpoint, changed } from "/js/core/doc.js";
+var KEY = "ladle-print-paper";
+var paper = () => ({ show: false, bleed: 3, inside: true, ...P.doc?.plugins?.[KEY] || {}, mm: { ...P.doc?.plugins?.[KEY]?.mm || {} } });
+var mmOf = (q) => paper().mm[q.id] || 210;
+function setPaper(o) {
+  const now = paper(), next = { ...now, ...o, mm: { ...now.mm, ...o.mm || {} } };
+  if (JSON.stringify(now) === JSON.stringify(next)) return;
+  checkpoint();
+  (P.doc.plugins ||= {})[KEY] = next;
+  changed();
+}
+function paperOf(q, { wide = mmOf(q), bleed = paper().bleed, inside = false } = {}) {
+  const mm2 = (wide + (inside ? bleed * 2 : 0)) / q.w;
+  return { mm: mm2, w: wide, h: q.h * mm2 - (inside ? bleed * 2 : 0), b: bleed / mm2 };
+}
+
+// src/guide.js
+var L = null;
+var T = null;
+var svg = null;
+var btn = null;
+var last = "";
+var soon = 0;
+var ICON = '<svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 2v4M2 7h4M17 2v4M22 7h-4M7 22v-4M2 17h4M17 22v-4M22 17h-4"/><path d="M8 8h8v8H8z"/></svg>';
+function here() {
+  const e = wsDef(currentWs())?.editor;
+  if (e === "vector" && V.tool !== "three") {
+    const q = piece();
+    return q && !q.pat && !V.neat ? { q, x: V.x, y: V.y, z: V.z, paint: false } : null;
+  }
+  if (e === "raster") {
+    const c = painting(), b = c?.board && piece(c.board), q = b || c;
+    return q && !q.pat ? { q, x: S.x, y: S.y, z: S.z, paint: !b } : null;
+  }
+  return null;
+}
+var mm = (v) => String(+v.toFixed(1)).replace(".", (T.locale || "en").startsWith("en") ? "." : ",");
+function draw() {
+  soon = 0;
+  const h = P2.doc && here(), o = paper(), e = wsDef(currentWs())?.editor;
+  btn.hidden = !/^(vector|raster)$/.test(e || "");
+  btn.classList.toggle("on", o.show);
+  btn.title = T("g_tip");
+  const key = h && o.show ? JSON.stringify([h.q.id, h.q.w, h.q.h, h.x, h.y, h.z, h.paint, o, aid("rulers"), svg.clientWidth, svg.clientHeight]) : "";
+  if (key === last) return;
+  last = key;
+  if (!key) {
+    svg.innerHTML = "";
+    return;
+  }
+  const inside = h.paint && o.inside, k = paperOf(h.q, { bleed: o.bleed, inside }), b = k.b * h.z, x = h.x, y = h.y, w = h.q.w * h.z, t = h.q.h * h.z, box = (d) => `M${x - d} ${y - d}h${w + d * 2}v${t + d * 2}h${-w - d * 2}z`, r = aid("rulers") ? RULER : 0, ok = k.h > 0;
+  const say = ok ? T(inside ? "g_in" : "g_out", { w: mm(k.w), h: mm(k.h), b: mm(o.bleed) }) : T("g_small");
+  svg.innerHTML = `<defs><clipPath id="prclip"><rect x="${r}" y="${r}" width="100%" height="100%"/></clipPath></defs><g clip-path="url(#prclip)">${o.bleed > 0 && ok ? `${inside ? `<path class="zone" fill-rule="evenodd" d="${box(0)}${box(-b)}"/>` : ""}<path class="bleed" d="${box(inside ? -b : b)}"/>` : ""}<text x="${x}" y="${y + t + (inside ? 0 : b) + 15}">${esc(say)}</text></g>`;
+}
+var check = () => {
+  if (!soon) soon = requestAnimationFrame(draw);
+};
+function sizeWindow() {
+  const h = here();
+  if (!h) return L.toast(T("g_none"), "warn");
+  const m = $("#askModal"), q = h.q, v = { ...paper(), show: true, wide: mmOf(q) }, close = () => {
+    m.classList.remove("open");
+    m.innerHTML = "";
+    m.onkeydown = null;
+  }, k = () => paperOf(q, { wide: v.wide, bleed: v.bleed, inside: h.paint && v.inside });
+  const num = (id, t, x) => `<label style="display:flex;flex-direction:column;gap:2px"><span class="muted">${esc(t)}</span><input type="number" data-g="${id}" min="0" step="any" value="${+x.toFixed(2)}"></label>`, info = () => {
+    const p = k(), ppi = Math.round(25.4 / p.mm);
+    return p.h <= 0 ? T("g_small") : h.paint ? T("g_ppi", { n: ppi, w: Math.ceil(q.w * 300 / ppi), h: Math.ceil(q.h * 300 / ppi) }) : T("g_px", { b: mm(v.bleed), n: Math.round(p.b) });
+  };
+  m.innerHTML = `<div class="mini"><b>${esc(T("g_title", { name: q.name }))}</b><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:10px 0">${num("wide", T("g_w"), v.wide)}${num("high", T("g_h"), k().h)}${num("bleed", T("x_bleed"), v.bleed)}</div>${h.paint ? `<label class="ck" style="display:flex;gap:6px;align-items:center;flex-direction:row"><input type="checkbox" data-in ${v.inside ? "checked" : ""} style="flex:none;width:auto"> ${esc(T("g_inside"))}</label>` : ""}<div class="muted" data-info style="margin:8px 0;min-height:2.8em">${esc(info())}</div><div class="row end"><button data-x>${esc(T("cancel"))}</button><button class="primary" data-ok>${esc(T("g_line"))}</button></div></div>`;
+  m.classList.add("open");
+  const F = (i) => $(`[data-g=${i}]`, m), tell = (i) => {
+    if (i !== "wide") F("wide").value = +v.wide.toFixed(2);
+    if (i !== "high") F("high").value = +Math.max(0, k().h).toFixed(2);
+    $("[data-info]", m).textContent = info();
+  };
+  for (const i of $$("[data-g]", m)) i.oninput = () => {
+    const x = Math.max(0, +i.value || 0), g = i.dataset.g;
+    if (g === "bleed") v.bleed = x;
+    else if (!x) return;
+    else if (g === "wide") v.wide = x;
+    else {
+      const b = h.paint && v.inside ? v.bleed * 2 : 0;
+      v.wide = Math.max(1, (x + b) / q.h * q.w - b);
+    }
+    tell(g);
+  };
+  const c = $("[data-in]", m);
+  if (c) c.onchange = () => {
+    v.inside = c.checked;
+    tell("");
+  };
+  const go = () => {
+    close();
+    setPaper({ show: true, bleed: v.bleed, inside: v.inside, mm: { [q.id]: +Math.max(1, v.wide).toFixed(3) } });
+    check();
+  };
+  $("[data-x]", m).onclick = close;
+  $("[data-ok]", m).onclick = go;
+  m.onkeydown = (e) => {
+    if (e.key === "Escape") {
+      e.stopPropagation();
+      close();
+    } else if (e.key === "Enter" && e.target.tagName !== "BUTTON") {
+      e.preventDefault();
+      go();
+    }
+  };
+  F("wide").focus();
+  F("wide").select();
+}
+function initGuide(ladle, words) {
+  L = ladle;
+  T = words;
+  const st = document.createElement("style");
+  st.textContent = ".prbleed{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:hidden}.prbleed .bleed{fill:none;stroke:#e5484d;stroke-width:1.25}.prbleed .zone{fill:#e5484d;fill-opacity:.16}.prbleed text{fill:#e5484d;font-size:11px}";
+  document.head.appendChild(st);
+  svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", "prbleed");
+  $("#stage").appendChild(svg);
+  btn = document.createElement("button");
+  btn.className = "ghost";
+  btn.id = "prBleed";
+  btn.hidden = true;
+  btn.innerHTML = ICON;
+  ($(".aids") || $(".status")).appendChild(btn);
+  btn.onclick = () => {
+    const h = here(), o = paper();
+    if (!h) return;
+    if (o.show) setPaper({ show: false });
+    else if (!o.mm[h.q.id]) sizeWindow();
+    else setPaper({ show: true });
+    check();
+  };
+  btn.oncontextmenu = (e) => {
+    e.preventDefault();
+    sizeWindow();
+  };
+  for (const e of ["view", "canvas", "piece", "change", "open", "workspace", "aids", "tool", "select"]) on(e, check);
+  for (const e of ["pointermove", "wheel", "pointerup"]) $("#stage").addEventListener(e, check, { passive: true, capture: true });
+  addEventListener("keyup", check);
+  new ResizeObserver(check).observe($("#stage"));
+  check();
+}
+
 // src/i18n/en.json
 var en_default = {
   ws: "Print",
@@ -409,7 +563,21 @@ var en_default = {
   quiet_blank: "Not on empty ones",
   quiet_yes: "Nor where a chapter starts",
   ins_title: "Insert the title of the book",
-  ins_chap: "Insert the name of the chapter"
+  ins_chap: "Insert the name of the chapter",
+  g_menu: "Paper size and bleed\u2026",
+  g_tip: "Bleed line. Right-click: size on paper and bleed",
+  g_title: "{name} on paper",
+  g_w: "Width (mm)",
+  g_h: "Height (mm)",
+  g_inside: "The bleed is part of the painting",
+  g_out: "{w} \xD7 {h} mm \xB7 bleed {b} mm",
+  g_in: "cut to {w} \xD7 {h} mm \xB7 bleed {b} mm inside",
+  g_small: "This is too small for that bleed",
+  g_none: "Open an artboard or a painting first",
+  g_ppi: "{n} ppi at this size. For 300 ppi it needs {w} \xD7 {h} px.",
+  g_px: "{b} mm of bleed are {n} px here. Let everything that touches the edge go on to the red line.",
+  x_inside: "The bleed is part of the painting",
+  g_line: "Show the bleed"
 };
 
 // src/i18n/it.json
@@ -823,23 +991,39 @@ var it_default = {
   quiet_blank: "Non su quelle vuote",
   quiet_yes: "N\xE9 dove comincia un capitolo",
   ins_title: "Inserisci il titolo del libro",
-  ins_chap: "Inserisci il nome del capitolo"
+  ins_chap: "Inserisci il nome del capitolo",
+  g_menu: "Misura su carta e abbondanza\u2026",
+  g_tip: "Linea dell'abbondanza. Clic destro: misura su carta e abbondanza",
+  g_title: "{name} su carta",
+  g_w: "Larghezza (mm)",
+  g_h: "Altezza (mm)",
+  g_inside: "L'abbondanza fa parte del dipinto",
+  g_out: "{w} \xD7 {h} mm \xB7 abbondanza {b} mm",
+  g_in: "tagliato a {w} \xD7 {h} mm \xB7 abbondanza {b} mm all'interno",
+  g_small: "\xC8 troppo piccolo per questa abbondanza",
+  g_none: "Prima apri un'artboard o un dipinto",
+  g_ppi: "{n} ppi a questa misura. Per 300 ppi servono {w} \xD7 {h} px.",
+  g_px: "Qui {b} mm di abbondanza sono {n} px. Fai arrivare alla linea rossa tutto quello che tocca il bordo.",
+  x_inside: "L'abbondanza fa parte del dipinto",
+  g_line: "Mostra l'abbondanza"
 };
 
 // src/main.js
 function activate(ladle) {
-  const T = window.kitchenI18n.strings({ en: en_default, it: it_default }), P = (id, title, icon) => ladle.addPanel(id, { title, icon, editors: ["print"] });
-  ladle.addWorkspace({ id: "print", name: T("ws"), desc: T("ws_desc") }, { L: ["prpages", "prstyles"], R: ["prinsp"] });
-  const panels = { styles: P("prstyles", T("styles"), "text-select"), pages: P("prpages", T("pages"), "layout-grid"), insp: P("prinsp", T("insp"), "sliders-horizontal") };
+  const T2 = window.kitchenI18n.strings({ en: en_default, it: it_default }), P3 = (id, title, icon) => ladle.addPanel(id, { title, icon, editors: ["print"] });
+  ladle.addWorkspace({ id: "print", name: T2("ws"), desc: T2("ws_desc") }, { L: ["prpages", "prstyles"], R: ["prinsp"] });
+  const panels = { styles: P3("prstyles", T2("styles"), "text-select"), pages: P3("prpages", T2("pages"), "layout-grid"), insp: P3("prinsp", T2("insp"), "sliders-horizontal") };
   let app = null;
-  const ready = () => app ||= import("./print.js").then((m) => m.start(ladle, T, panels));
+  const ready = () => app ||= import("./print.js").then((m) => m.start(ladle, T2, panels));
   const late = (f) => ready().then(f).catch((e) => {
     app = null;
-    ladle.toast(T("err_start", { why: e.message }), "warn");
+    ladle.toast(T2("err_start", { why: e.message }), "warn");
     console.error(e);
   });
-  ladle.addMenuItem(T("pdf"), () => late((a) => a.openPdf()), "download");
-  ladle.addMenuItem(T("i_menu"), () => late((a) => a.openIdml()), "folder-open");
+  ladle.addMenuItem(T2("pdf"), () => late((a) => a.openPdf()), "download");
+  ladle.addMenuItem(T2("g_menu"), () => sizeWindow(), "ruler");
+  initGuide(ladle, T2);
+  ladle.addMenuItem(T2("i_menu"), () => late((a) => a.openIdml()), "folder-open");
   addEventListener("drop", (e) => {
     const f = [...e.dataTransfer?.files || []].find((q) => /\.(idml|indd|indt)$/i.test(q.name));
     if (!f) return;
@@ -849,15 +1033,15 @@ function activate(ladle) {
     late((a) => a.openIdml(f));
   }, true);
   ladle.on("workspace", async () => {
-    const here = ladle.workspace() === "print";
-    if (!app && !here) return;
+    const here2 = ladle.workspace() === "print";
+    if (!app && !here2) return;
     try {
       const a = await ready();
       window.LADLE_PRINT = a;
       a.show(ladle.workspace() === "print");
     } catch (e) {
       app = null;
-      ladle.toast(T("err_start", { why: e.message }), "warn");
+      ladle.toast(T2("err_start", { why: e.message }), "warn");
       console.error(e);
     }
   });

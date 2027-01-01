@@ -5,7 +5,7 @@ var __export = (target, all3) => {
 };
 
 // src/print.js
-import { checkpoint as checkpoint4, P as P8, ASSETS as ASSETS6, on } from "/js/core/doc.js";
+import { checkpoint as checkpoint5, P as P9, ASSETS as ASSETS6, on } from "/js/core/doc.js";
 import { ic as ic7 } from "/js/icons.js";
 import { decode as decode2 } from "/js/io/ladl.js";
 import { pickFile as pickFile4, $ as $6, esc as esc6 } from "/js/ui.js";
@@ -305,7 +305,7 @@ var chain = (L8, id, seen3 = /* @__PURE__ */ new Set()) => {
 };
 var styleLook = (d, kind2, id) => chain(d.styles[kind2], id);
 var paraLook = (d, p) => ({ ...BASE, ...chain(d.styles.para, p.ps), ...p.ov });
-var charLook = (d, P9, r, auto = []) => ({ ...P9, ...Object.assign({}, ...auto.map((id) => chain(d.styles.char, id))), ...r.cs ? chain(d.styles.char, r.cs) : {}, ...r.ov });
+var charLook = (d, P10, r, auto = []) => ({ ...P10, ...Object.assign({}, ...auto.map((id) => chain(d.styles.char, id))), ...r.cs ? chain(d.styles.char, r.cs) : {}, ...r.ov });
 var rule = (d, id, key2, seen3 = /* @__PURE__ */ new Set()) => {
   const q = d.styles.para.find((x) => x.id === id);
   if (!q || seen3.has(id)) return [];
@@ -2726,7 +2726,7 @@ var initHyphens = (reader, f2) => {
   ready = f2;
 };
 function learn(lang, t) {
-  const [m, pats, ex = ""] = t.split("\n"), [l, r] = m.split(" ").map(Number), P9 = /* @__PURE__ */ new Map(), E = /* @__PURE__ */ new Map();
+  const [m, pats, ex = ""] = t.split("\n"), [l, r] = m.split(" ").map(Number), P10 = /* @__PURE__ */ new Map(), E = /* @__PURE__ */ new Map();
   let long = 0;
   for (const p of pats.split(" ")) {
     if (!p) continue;
@@ -2734,11 +2734,11 @@ function learn(lang, t) {
     let i = 0;
     for (const c of p) if (/\d/.test(c)) v[i] = +c;
     else i++;
-    P9.set(k, v);
+    P10.set(k, v);
     long = Math.max(long, k.length);
   }
   for (const w of ex.split(" ")) if (w) E.set(w.replace(/-/g, ""), [...w.matchAll(/-/g)].map((q, i) => q.index - i));
-  LANG.set(lang, { l, r, P: P9, E, long, seen: /* @__PURE__ */ new Map() });
+  LANG.set(lang, { l, r, P: P10, E, long, seen: /* @__PURE__ */ new Map() });
 }
 function load(lang) {
   LANG.set(lang, null);
@@ -3028,36 +3028,36 @@ function flow(d, story2, boxes, grid, label = "", old = null) {
       }
       return end(old.over < 0 ? -1 : old.over + da);
     }
-    const text = T8[pi], P9 = looked[pi] ||= paraLook(d, story2.paras[pi] || { ps: "body" }), parts = [], cells = C[pi].cells, endLook = charLook(d, P9, C[pi].end);
+    const text = T8[pi], P10 = looked[pi] ||= paraLook(d, story2.paras[pi] || { ps: "body" }), parts = [], cells = C[pi].cells, endLook = charLook(d, P10, C[pi].end);
     const id = story2.paras[pi]?.ps, A2 = autoSpans(text, rules.get(id) || rules.set(id, rulesOf(d, id)).get(id));
     for (const [c, n2, r] of cells) {
       const Q = [.../* @__PURE__ */ new Set([c, c + n2, ...A2.flatMap(([x, y2]) => [x, y2]).filter((v) => v > c && v < c + n2)])].sort((x, y2) => x - y2);
-      for (let k = 0; k + 1 < Q.length; k++) parts.push({ n: Q[k + 1] - Q[k], look: charLook(d, P9, r, A2.filter(([x, y2]) => x <= Q[k] && y2 > Q[k]).map((v) => v[2])) });
+      for (let k = 0; k + 1 < Q.length; k++) parts.push({ n: Q[k + 1] - Q[k], look: charLook(d, P10, r, A2.filter(([x, y2]) => x <= Q[k] && y2 > Q[k]).map((v) => v[2])) });
     }
-    if (P9.brk && !force.get(pi)?.has(0) && boxes[bi]) {
-      const f2 = boxes[bi].it, right = P9.brk === "right";
+    if (P10.brk && !force.get(pi)?.has(0) && boxes[bi]) {
+      const f2 = boxes[bi].it, right = P10.brk === "right";
       if (!top || right && boxes[bi].left) {
         do
           bi++;
-        while (boxes[bi] && (P9.brk !== "col" && boxes[bi].it === f2 || right && boxes[bi].left));
+        while (boxes[bi] && (P10.brk !== "col" && boxes[bi].it === f2 || right && boxes[bi].left));
         top = true;
         y = 0;
       }
     }
-    const stops = P9.tabs || P9.first < 0 ? [...P9.tabs || [], ...P9.first < 0 ? [[P9.left, "l"]] : []].sort((a, b) => a[0] - b[0]) : null;
-    const drop = P9.drop > 1 && text.length > 1 ? Math.min(text.length - 1, (/^[«»“”"'‘’(\[¿¡—–]\s?/u.exec(text)?.[0].length || 0) + (P9.dropc || 1)) : 0;
+    const stops = P10.tabs || P10.first < 0 ? [...P10.tabs || [], ...P10.first < 0 ? [[P10.left, "l"]] : []].sort((a, b) => a[0] - b[0]) : null;
+    const drop = P10.drop > 1 && text.length > 1 ? Math.min(text.length - 1, (/^[«»“”"'‘’(\[¿¡—–]\s?/u.exec(text)?.[0].length || 0) + (P10.dropc || 1)) : 0;
     if (drop) {
-      const k = parts.findIndex((q2, i) => parts.slice(0, i + 1).reduce((v, r) => v + r.n, 0) >= drop), before = parts.slice(0, k).reduce((v, r) => v + r.n, 0), q = parts[k], F = fontFor(q.look.font, q.look.style), lead = P9.lead || P9.size * 1.2, B0 = fontFor(P9.font, P9.style), big = { ...q.look, size: ((P9.drop - 1) * lead + B0.cap * P9.size) / F.cap };
+      const k = parts.findIndex((q2, i) => parts.slice(0, i + 1).reduce((v, r) => v + r.n, 0) >= drop), before = parts.slice(0, k).reduce((v, r) => v + r.n, 0), q = parts[k], F = fontFor(q.look.font, q.look.style), lead = P10.lead || P10.size * 1.2, B0 = fontFor(P10.font, P10.style), big = { ...q.look, size: ((P10.drop - 1) * lead + B0.cap * P10.size) / F.cap };
       parts.splice(0, k + 1, { n: drop, look: big }, ...before + q.n > drop ? [{ n: before + q.n - drop, look: q.look }] : []);
     }
     const { G, looks } = shape2(text, parts, label);
     let s = 0, n = 0, dw = 0, dy = 0, low = 0;
     if (drop) {
       while (s < G.length && G[s].at < drop) dw += G[s++].adv;
-      dw += P9.size * 0.12;
-      dy = (P9.drop - 1) * (P9.lead || P9.size * 1.2);
+      dw += P10.size * 0.12;
+      dy = (P10.drop - 1) * (P10.lead || P10.size * 1.2);
     }
-    const hyph = P9.hyph || text.includes("\xAD") ? breaks(text, P9.hyph ? P9.lang : "") : null;
+    const hyph = P10.hyph || text.includes("\xAD") ? breaks(text, P10.hyph ? P10.lang : "") : null;
     for (; ; ) {
       if (!top && force.get(pi)?.has(n)) {
         bi++;
@@ -3065,13 +3065,13 @@ function flow(d, story2, boxes, grid, label = "", old = null) {
         y = 0;
       }
       if (bi >= boxes.length) return end(at3 + (n ? G[s]?.at ?? 0 : 0));
-      const B2 = boxes[bi], ind = P9.left + (n ? 0 : P9.first);
+      const B2 = boxes[bi], ind = P10.left + (n ? 0 : P10.first);
       let sx = 0, sw = B2.w, floor = 0;
-      const inset_ = drop && n < P9.drop ? dw : 0;
+      const inset_ = drop && n < P10.drop ? dw : 0;
       if (B2.out) {
         const k = looks[G[s]?.k] || { ...endLook, F: fontFor(endLook.font, endLook.style) }, z = k.base || k.size, A3 = k.F.tall * z, de = k.F.desc * z;
         for (let t = 0; t < 99; t++) {
-          const b = Math.max(floor + A3, top ? A3 : y + (k.lead || z * 1.2) + (n ? 0 : P9.before)), O = B2.out.filter((q) => q[1] < b + de && q[3] > b - A3).sort((a, c) => a[0] - c[0]);
+          const b = Math.max(floor + A3, top ? A3 : y + (k.lead || z * 1.2) + (n ? 0 : P10.before)), O = B2.out.filter((q) => q[1] < b + de && q[3] > b - A3).sort((a, c) => a[0] - c[0]);
           sx = 0;
           sw = B2.w;
           if (!O.length) break;
@@ -3081,14 +3081,14 @@ function flow(d, story2, boxes, grid, label = "", old = null) {
             x2 = Math.max(x2, q[2]);
           }
           [sx, sw] = best;
-          if (sw >= Math.max(24, z * 2.5) && sw - ind - P9.right > z) break;
+          if (sw >= Math.max(24, z * 2.5) && sw - ind - P10.right > z) break;
           floor = Math.min(...O.map((q) => q[3]));
           sx = 0;
           sw = B2.w;
           if (floor > B2.h) break;
         }
       }
-      const W3 = Math.max(1, sw - ind - P9.right - inset_), L8 = G.length ? breakLine(text, G, s, W3, { tight: P9.align === "justify", hyph, many: hyphens >= 3, looks, stops, x0: ind }) : { e: 0, w: 0, sp: 0, last: true };
+      const W3 = Math.max(1, sw - ind - P10.right - inset_), L8 = G.length ? breakLine(text, G, s, W3, { tight: P10.align === "justify", hyph, many: hyphens >= 3, looks, stops, x0: ind }) : { e: 0, w: 0, sp: 0, last: true };
       let asc = 0, desc = 0, lead = 0, tall = 0;
       const meas = (l, F) => {
         const z = l.base || l.size;
@@ -3102,9 +3102,9 @@ function flow(d, story2, boxes, grid, label = "", old = null) {
         for (let i = s; i < L8.e; i++) K2.add(G[i].k);
         for (const k of K2) meas(looks[k], looks[k].F);
       } else meas(endLook, fontFor(endLook.font, endLook.style));
-      let by = top ? tall + (n ? 0 : P9.sink || 0) : y + lead + (n ? 0 : P9.before);
+      let by = top ? tall + (n ? 0 : P10.sink || 0) : y + lead + (n ? 0 : P10.before);
       if (floor) by = Math.max(by, floor + tall);
-      if (P9.grid && grid?.step > 0) {
+      if (P10.grid && grid?.step > 0) {
         const abs = B2.y0 + by;
         by = Math.ceil((abs - grid.start) / grid.step - 1e-4) * grid.step + grid.start - B2.y0;
       }
@@ -3114,7 +3114,7 @@ function flow(d, story2, boxes, grid, label = "", old = null) {
         y = 0;
         continue;
       }
-      const free = W3 - L8.w, full = P9.align === "justify" && (free < 0 || !L8.last && !L8.forced), x = sx + ind + inset_ + (P9.align === "center" ? free / 2 : P9.align === "right" ? free : 0);
+      const free = W3 - L8.w, full = P10.align === "justify" && (free < 0 || !L8.last && !L8.forced), x = sx + ind + inset_ + (P10.align === "center" ? free / 2 : P10.align === "right" ? free : 0);
       if (!n && drop) {
         low = by + dy;
         lines.push({ box: bi, first: top, x: sx + ind, y: by + dy, w: dw, a: at3, b: at3 + drop, at: at3, G, looks, s: 0, e: s, sx: 0, sp: 0, asc: looks[G[0]?.k]?.F.cap * looks[G[0]?.k]?.size || asc, desc: 0, pi, text, drop: true });
@@ -3128,7 +3128,7 @@ function flow(d, story2, boxes, grid, label = "", old = null) {
       if (s >= G.length) break;
     }
     const m0 = marks2[pi].n, mine = lines.length - m0, l0 = lines[m0], tail2 = mine && lines.at(-1).box;
-    if (P9.keep && mine > 1 && tail2 !== l0.box) {
+    if (P10.keep && mine > 1 && tail2 !== l0.box) {
       let last = 0, before = 0;
       for (let i = lines.length - 1; i >= m0; i--) {
         if (lines[i].box === tail2) last++;
@@ -3153,8 +3153,8 @@ function flow(d, story2, boxes, grid, label = "", old = null) {
         continue;
       }
     }
-    if (drop && n < P9.drop) y = Math.max(y, low);
-    y += P9.after;
+    if (drop && n < P10.drop) y = Math.max(y, low);
+    y += P10.after;
     at3 += text.length + 1;
   }
   return end(-1);
@@ -5160,9 +5160,9 @@ var at = (e) => {
 function fitTo(i = 0, whole = true) {
   const d = D();
   if (!d) return;
-  const P9 = PL().filter((p) => S.parent ? true : p.row === PL()[Math.min(i, PL().length - 1)]?.row);
-  if (!P9.length) return;
-  const x0 = Math.min(...P9.map((p) => p.x)), x1 = Math.max(...P9.map((p) => p.x)) + d.w, y = P9[0].y;
+  const P10 = PL().filter((p) => S.parent ? true : p.row === PL()[Math.min(i, PL().length - 1)]?.row);
+  if (!P10.length) return;
+  const x0 = Math.min(...P10.map((p) => p.x)), x1 = Math.max(...P10.map((p) => p.x)) + d.w, y = P10[0].y;
   if (whole) S.z = Math.min((W2 - RULER - 50) / (x1 - x0), (Hh - RULER - 50) / d.h, 4);
   S.x = RULER + (W2 - RULER) / 2 - (x0 + x1) / 2 * S.z;
   S.y = whole ? RULER + (Hh - RULER - d.h * S.z) / 2 - y * S.z : RULER + 20 - y * S.z;
@@ -5191,8 +5191,8 @@ var current = () => {
   return b;
 };
 var placeAt = (x, y) => {
-  const d = D(), P9 = PL();
-  return P9.find((p) => x >= p.x && x <= p.x + d.w && y >= p.y && y <= p.y + d.h) || P9.reduce((a, p) => {
+  const d = D(), P10 = PL();
+  return P10.find((p) => x >= p.x && x <= p.x + d.w && y >= p.y && y <= p.y + d.h) || P10.reduce((a, p) => {
     const q = Math.hypot(Math.max(p.x - x, 0, x - p.x - d.w), Math.max(p.y - y, 0, y - p.y - d.h));
     return !a || q < a.q ? { p, q } : a;
   }, null)?.p;
@@ -5238,7 +5238,7 @@ function draw() {
   x.fillStyle = S.neat ? "#4a4a4a" : col("--view") || "#3d3d3d";
   x.fillRect(0, 0, W2, Hh);
   if (!d) return;
-  const P9 = PL(), A2 = all(), z = S.z, g = !S.neat, seen3 = (p, m = 90) => p.y * z + S.y < Hh + m * z && (p.y + d.h) * z + S.y > -m * z && p.x * z + S.x < W2 + m * z && (p.x + d.w) * z + S.x > -m * z, V = P9.filter((p) => seen3(p)), X3 = (v) => S.x + v * z, Y = (v) => S.y + v * z;
+  const P10 = PL(), A2 = all(), z = S.z, g = !S.neat, seen3 = (p, m = 90) => p.y * z + S.y < Hh + m * z && (p.y + d.h) * z + S.y > -m * z && p.x * z + S.x < W2 + m * z && (p.x + d.w) * z + S.x > -m * z, V = P10.filter((p) => seen3(p)), X3 = (v) => S.x + v * z, Y = (v) => S.y + v * z;
   for (const p of V) {
     x.fillStyle = "#0005";
     x.fillRect(X3(p.x) + 3, Y(p.y) + 3, d.w * z, d.h * z);
@@ -7381,8 +7381,8 @@ function book(o, spec) {
   }
   const r = k.text([p2, m[3], h - m[1] - 34, W3, 34, { va: "bottom" }], [["note", S5.rights(o.year).replaceAll(SAMPLE.it.author, o.author || S5.author).replaceAll(SAMPLE.en.author, o.author || S5.author)]]);
   void r;
-  const P9 = S5.p, body = (n) => Array.from({ length: n }, (_, i) => ["body", P9[(i + 1) % P9.length]]), pg = k.page(k.A).items;
-  d.main = k.text([pg, m[2], m[0], W3, h - m[0] - m[1], { cols: o.cols || 1, gap: o.gap || 5 }], spec.sample ? spec.sample(S5, body) : [["h1", S5.ch[0]], ["first", P9[0]], ...body(spec.n || 16), ["h1", S5.ch[1]], ["first", P9[4]], ...body(5)]);
+  const P10 = S5.p, body = (n) => Array.from({ length: n }, (_, i) => ["body", P10[(i + 1) % P10.length]]), pg = k.page(k.A).items;
+  d.main = k.text([pg, m[2], m[0], W3, h - m[0] - m[1], { cols: o.cols || 1, gap: o.gap || 5 }], spec.sample ? spec.sample(S5, body) : [["h1", S5.ch[0]], ["first", P10[0]], ...body(spec.n || 16), ["h1", S5.ch[1]], ["first", P10[4]], ...body(5)]);
   return k;
 }
 var essay = (S5, body) => [["h1", S5.ch[0]], ["first", S5.p[0]], ...body(3), ["h2", S5.h2], ["first", S5.p[4]], ["quote", S5.quote], ["first", S5.p[1]], ...S5.list.map((t) => ["list", "\u2022	" + t]), ["first", S5.p[3]], ["h3", S5.h3], ["first", S5.p[4]], ...body(5), ["note", S5.note], ["h1", S5.ch[1]], ["first", S5.p[4]], ...body(5)];
@@ -7580,14 +7580,14 @@ function newsletter(o) {
   return k;
 }
 function zine(o) {
-  const k = new Kit(o), { M: M2, S: S5, par } = words(o), d = k.d, t = (...a2) => k.text(...a2), P9 = [0, 75, 25, 0], Y = [0, 5, 90, 0];
+  const k = new Kit(o), { M: M2, S: S5, par } = words(o), d = k.d, t = (...a2) => k.text(...a2), P10 = [0, 75, 25, 0], Y = [0, 5, 90, 0];
   d.title = o.title || M2.mast;
   k.styles({ font: SG, size: 10, lead: 14, align: "left", first: 0, after: 7, hyph: false }, { first: { size: 13, lead: 17 }, h1: { font: SG, style: "Bold", size: 42, lead: 40, after: 10 }, h2: { size: 16, lead: 18, before: 7, after: 4 }, title: { size: 80, lead: 70 }, stand: { size: 18, lead: 22 }, pull: { size: 28, lead: 30 }, kicker: { font: "JetBrains Mono", size: 8, lead: 11 }, caption: { font: "JetBrains Mono", size: 7, lead: 10 }, folio: { font: "JetBrains Mono", size: 8 }, note: { size: 8, lead: 11 }, byline: { font: "JetBrains Mono", size: 7.5, lead: 11 } });
   foot(k, "");
   const bg = (L8, f3) => k.rect(L8, -3, -3, 154, 216, f3), c = k.page().items;
   bg(c, Y);
   t([c, 12, 12, 126, 60], [["title", TITLE]]);
-  k.pic(c, 30, 76, 121, 100, P9, { rot: -4 });
+  k.pic(c, 30, 76, 121, 100, P10, { rot: -4 });
   t([c, 12, 186, 126, 14], [["kicker", `${M2.issue}
 `.trim()]]);
   const a = k.page(k.A).items, b = k.page().items;
@@ -7596,13 +7596,13 @@ function zine(o) {
   const q = t([b, 14, 120, 120, 76, { va: "bottom" }], [["pull", M2.pull]]);
   d.stories[q].runs[0].ov = { color: Y };
   const e = k.page().items, f2 = k.page(k.A).items, g = k.page(k.A).items;
-  bg(e, P9);
+  bg(e, P10);
   k.pic(e, 12, 14, 124, 110, K(12));
   const h = t([e, 12, 130, 124, 70], [["h1", M2.c[0]]]);
   d.stories[h].runs[0].ov = { color: K(0) };
   d.main = t([[f2, 14, 14, 122, 178], [g, 12, 14, 122, 178]], [["stand", M2.stand], ["byline", M2.by], ...par(6), ["h2", S5.h2], ...par(6, 1)]);
   const j = k.page().items;
-  [[0, 0], [1, 0], [0, 1], [1, 1], [0, 2], [1, 2]].forEach(([x, y], i) => k.pic(j, 14 + x * 62, 14 + y * 62, 60, 60, [P9, K(20), Y, K(60), Y, P9][i]));
+  [[0, 0], [1, 0], [0, 1], [1, 1], [0, 2], [1, 2]].forEach(([x, y], i) => k.pic(j, 14 + x * 62, 14 + y * 62, 60, 60, [P10, K(20), Y, K(60), Y, P10][i]));
   const z = k.page().items;
   bg(z, K(100));
   const r = t([z, 12, 90, 124, 30], [["stand", M2.back]]);
@@ -7746,39 +7746,39 @@ import { unzip } from "/js/io/ladl.js";
 var BLOCK = /^(P|DIV|H[1-6]|LI|UL|OL|TR|TABLE|BLOCKQUOTE|PRE|SECTION|ARTICLE|HEADER|FOOTER|MAIN|FIGURE|FIGCAPTION|DD|DT|DL|HR)$/;
 var SKIP = /^(STYLE|SCRIPT|TITLE|META|LINK|TEMPLATE|IMG|SVG|BUTTON|INPUT|O:P)$/;
 function readHtml(html) {
-  const doc = new DOMParser().parseFromString(html, "text/html"), P9 = [{ h: 0, t: [] }];
+  const doc = new DOMParser().parseFromString(html, "text/html"), P10 = [{ h: 0, t: [] }];
   let found = false;
   const cut2 = (h) => {
-    if (P9.at(-1).t.length) P9.push({ h, t: [] });
-    else P9.at(-1).h = h;
+    if (P10.at(-1).t.length) P10.push({ h, t: [] });
+    else P10.at(-1).h = h;
   };
   const go = (n, b, i, h, pre) => {
     for (const c of n.childNodes) {
       if (c.nodeType === 3) {
         let s = pre ? c.data : c.data.replace(/[ \t\r\n\f]+/g, " ");
-        if (!P9.at(-1).t.length) s = s.replace(/^ /, "");
-        else if (/ $/.test(P9.at(-1).t.at(-1).s)) s = s.replace(/^ /, "");
+        if (!P10.at(-1).t.length) s = s.replace(/^ /, "");
+        else if (/ $/.test(P10.at(-1).t.at(-1).s)) s = s.replace(/^ /, "");
         if (s) {
-          P9.at(-1).t.push({ s: s.replace(/\n/g, LINE_BREAK), b, i });
+          P10.at(-1).t.push({ s: s.replace(/\n/g, LINE_BREAK), b, i });
           if (b || i) found = true;
         }
         continue;
       }
       if (c.nodeType !== 1 || SKIP.test(c.tagName) || /mso-hide|display:\s*none/i.test(c.getAttribute("style") || "")) continue;
       if (c.tagName === "BR") {
-        if (P9.at(-1).t.length) P9.at(-1).t.push({ s: LINE_BREAK, b, i });
+        if (P10.at(-1).t.length) P10.at(-1).t.push({ s: LINE_BREAK, b, i });
         continue;
       }
       const st = c.style, w = st.fontWeight, B2 = w ? w === "bold" || +w >= 600 : /^(B|STRONG|TH)$/.test(c.tagName) ? true : b, I3 = st.fontStyle ? /italic|oblique/.test(st.fontStyle) : /^(I|EM|CITE)$/.test(c.tagName) ? true : i, hm = /^H([1-6])$/.exec(c.tagName), H = hm ? Math.min(3, +hm[1]) : h, blk = BLOCK.test(c.tagName);
       if (blk) cut2(H);
       if (hm) found = true;
       go(c, hm ? false : B2, hm ? false : I3, H, pre || c.tagName === "PRE");
-      if (c.tagName === "TD" || c.tagName === "TH") P9.at(-1).t.push({ s: "	" });
+      if (c.tagName === "TD" || c.tagName === "TH") P10.at(-1).t.push({ s: "	" });
       if (blk) cut2(h);
     }
   };
   go(doc.body, false, false, 0, false);
-  const L8 = P9.map((p) => {
+  const L8 = P10.map((p) => {
     while (p.t.length && !(p.t.at(-1).s = p.t.at(-1).s.replace(/[ \t\u2028]+$/, ""))) p.t.pop();
     return p;
   }).filter((p) => p.t.length);
@@ -7839,7 +7839,7 @@ var marks = (s) => {
 };
 function readPlain(t, md) {
   t = t.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n").replace(/\u00A0/g, " ");
-  const blocks = t.split(/\n[ \t]*\n+/).map((b) => b.split("\n").filter((l) => l.trim())).filter((b) => b.length), full = blocks.filter((b) => b.length > 2).flatMap((b) => b.slice(0, -1).map((l) => l.length)).sort((a, b) => a - b), cut2 = md || blocks.length > 2 && full.length > 3 && full[full.length >> 1] > 45 && full[full.length - 1] < 100, P9 = [];
+  const blocks = t.split(/\n[ \t]*\n+/).map((b) => b.split("\n").filter((l) => l.trim())).filter((b) => b.length), full = blocks.filter((b) => b.length > 2).flatMap((b) => b.slice(0, -1).map((l) => l.length)).sort((a, b) => a - b), cut2 = md || blocks.length > 2 && full.length > 3 && full[full.length >> 1] > 45 && full[full.length - 1] < 100, P10 = [];
   for (const b of blocks) {
     const L8 = [];
     for (const l of b) {
@@ -7849,15 +7849,15 @@ function readPlain(t, md) {
     }
     for (let s of L8) {
       if (md && /^([-*_]\s*){3,}$/.test(s)) {
-        P9.push({ h: 0, t: [{ s: "* * *" }] });
+        P10.push({ h: 0, t: [{ s: "* * *" }] });
         continue;
       }
       const h = kind(s) || (CHAP.test(s) && s.length < 80 ? 1 : 0), k = h || !md ? null : /^>\s/.test(s) ? "quote" : /^[-*+]\s/.test(s) ? "list" : null;
       s = h ? s.replace(/^#+\s+/, "").replace(/\s#+$/, "") : k ? s.replace(/^[>*+-]\s+/, "") : s;
-      P9.push({ h, k, t: md ? marks(s) : [{ s }] });
+      P10.push({ h, k, t: md ? marks(s) : [{ s }] });
     }
   }
-  return P9;
+  return P10;
 }
 async function readDocx(bytes) {
   const z = await unzip(bytes), xml = (n) => {
@@ -7871,7 +7871,7 @@ async function readDocx(bytes) {
     const id = s.getAttributeNS(W3, "styleId"), nm = (val(one(s, "name")) || "").toLowerCase(), lv = val(one(one(s, "pPr"), "outlineLvl")), m = /^heading (\d)/.exec(nm) || /^(?:titolo|título|titre|überschrift|heading)\s?(\d)$/i.exec(id || "");
     S5.set(id, { h: m ? Math.min(3, +m[1]) : lv !== null && lv !== void 0 && +lv < 3 && nm !== "normal" ? +lv + 1 : 0, k: /quote/.test(nm) ? "quote" : /^list/.test(nm) ? "list" : null });
   }
-  const P9 = [];
+  const P10 = [];
   for (const p of all3(doc, "p")) {
     const pr = one(p, "pPr"), s = S5.get(val(one(pr, "pStyle"))) || { h: 0, k: null }, t = [];
     for (const r of all3(p, "r")) {
@@ -7888,9 +7888,9 @@ async function readDocx(bytes) {
     }
     if (!t.some((q) => q.s.trim())) continue;
     const o = val(one(pr, "outlineLvl"));
-    P9.push({ h: s.h || (o !== null && o !== void 0 && +o < 3 ? +o + 1 : 0) || (CHAP.test(t.map((q) => q.s).join("").trim()) ? 1 : 0), k: s.k || (one(pr, "numPr") && !s.h ? "list" : null), t });
+    P10.push({ h: s.h || (o !== null && o !== void 0 && +o < 3 ? +o + 1 : 0) || (CHAP.test(t.map((q) => q.s).join("").trim()) ? 1 : 0), k: s.k || (one(pr, "numPr") && !s.h ? "list" : null), t });
   }
-  return P9;
+  return P10;
 }
 async function readText(file2) {
   const b = new Uint8Array(await file2.arrayBuffer());
@@ -8273,9 +8273,9 @@ async function font2(pdf, F, q) {
   const file2 = await pdf.stream(cff ? "/Subtype /CIDFontType0C" : `/Length1 ${b.length}`, cff || b), desc = pdf.add(`<< /Type /FontDescriptor /FontName /${name} /Flags 4 /FontBBox [${box3.join(" ")}] /ItalicAngle ${f(ang)} /Ascent ${Math.round(F.asc * 1e3)} /Descent ${Math.round(-F.desc * 1e3)} /CapHeight ${Math.round(F.asc * 700)} /StemV 80 /FontFile${cff ? 3 : 2} ${file2} 0 R >>`), W3 = G.map((g) => `${g} [${f(widthOf(F, g) * 1e3)}]`).join(" ");
   const cid = pdf.add(`<< /Type /Font /Subtype /CIDFontType${cff ? 0 : 2} /BaseFont /${name} /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor ${desc} 0 R /DW 0 /W [${W3}] ${cff ? "" : "/CIDToGIDMap /Identity "}>>`), C = [...q.used].filter(([, t]) => t), blocks = [];
   for (let i = 0; i < C.length; i += 100) {
-    const P9 = C.slice(i, i + 100);
-    blocks.push(`${P9.length} beginbfchar
-${P9.map(([g, t]) => `<${hex(g)}> <${[...Array(t.length).keys()].map((j) => hex(t.charCodeAt(j))).join("")}>`).join("\n")}
+    const P10 = C.slice(i, i + 100);
+    blocks.push(`${P10.length} beginbfchar
+${P10.map(([g, t]) => `<${hex(g)}> <${[...Array(t.length).keys()].map((j) => hex(t.charCodeAt(j))).join("")}>`).join("\n")}
 endbfchar`);
   }
   const uni = await pdf.stream("", `/CIDInit /ProcSet findresource begin
@@ -8311,10 +8311,10 @@ var arc = (x0, y0, rx, ry, rot, big, sweep, x, y) => {
   return bend(cx, cy, rx, ry, p, a, d);
 };
 function bend(cx, cy, rx, ry, rot, a, d) {
-  const n = Math.max(1, Math.ceil(Math.abs(d) / (Math.PI / 2) - 1e-6)), t = d / n, h = 4 / 3 * Math.tan(t / 4), c = Math.cos(rot), s = Math.sin(rot), P9 = (u, v) => [cx + rx * u * c - ry * v * s, cy + rx * u * s + ry * v * c], out = [];
+  const n = Math.max(1, Math.ceil(Math.abs(d) / (Math.PI / 2) - 1e-6)), t = d / n, h = 4 / 3 * Math.tan(t / 4), c = Math.cos(rot), s = Math.sin(rot), P10 = (u, v) => [cx + rx * u * c - ry * v * s, cy + rx * u * s + ry * v * c], out = [];
   for (let i = 0; i < n; i++) {
     const p = a + i * t, q = p + t, C = Math.cos, S5 = Math.sin;
-    out.push(["C", ...P9(C(p) - h * S5(p), S5(p) + h * C(p)), ...P9(C(q) + h * S5(q), S5(q) - h * C(q)), ...P9(C(q), S5(q))]);
+    out.push(["C", ...P10(C(p) - h * S5(p), S5(p) + h * C(p)), ...P10(C(q) + h * S5(q), S5(q) - h * C(q)), ...P10(C(q), S5(q))]);
   }
   return out;
 }
@@ -8370,7 +8370,7 @@ function pathOf(d) {
 }
 var oval = (x, y, w, h) => [["M", x + w, y + h / 2], ...bend(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, 2 * Math.PI), ["Z"]];
 var I = [1, 0, 0, 1, 0, 0];
-var words2 = (P9, m = I) => P9.map((s) => {
+var words2 = (P10, m = I) => P10.map((s) => {
   if (s[0] === "Z") return "h";
   let o = "";
   for (let i = 1; i < s.length; i += 2) o += `${f(s[i] * m[0] + s[i + 1] * m[2] + m[4])} ${f(s[i] * m[1] + s[i + 1] * m[3] + m[5])} `;
@@ -8767,20 +8767,20 @@ ${rule2 === "evenodd" ? "W*" : "W"} n`);
       cur = [];
     },
     clip(a, b) {
-      const P9 = a instanceof Real ? a : null, rule2 = P9 ? b : a;
-      P9 ? x.clip(P9, rule2) : x.clip(rule2);
-      const W3 = P9 ? P9.o ? words2(P9.o, M2()) : null : words2(cur);
+      const P10 = a instanceof Real ? a : null, rule2 = P10 ? b : a;
+      P10 ? x.clip(P10, rule2) : x.clip(rule2);
+      const W3 = P10 ? P10.o ? words2(P10.o, M2()) : null : words2(cur);
       if (W3 !== null) Q(() => page.put(`${W3 || "0 0 0 0 re"}
 ${rule2 === "evenodd" ? "W*" : "W"} n`));
     },
     fill(a, b) {
-      const P9 = a instanceof Real ? a : null, rule2 = P9 ? b : a, g = (y) => P9 ? y.fill(P9, rule2) : y.fill(rule2);
-      paint(P9 ? P9.o : cur, P9 ? M2() : void 0, x.fillStyle, false, rule2, P9 ? g : () => g(x));
+      const P10 = a instanceof Real ? a : null, rule2 = P10 ? b : a, g = (y) => P10 ? y.fill(P10, rule2) : y.fill(rule2);
+      paint(P10 ? P10.o : cur, P10 ? M2() : void 0, x.fillStyle, false, rule2, P10 ? g : () => g(x));
       g(x);
     },
-    stroke(P9) {
-      const g = (y) => P9 ? y.stroke(P9) : y.stroke(), m = M2();
-      paint(P9 ? P9.o : cur.map((s) => mapped(s, inverse(m))), m, x.strokeStyle, true, "", g);
+    stroke(P10) {
+      const g = (y) => P10 ? y.stroke(P10) : y.stroke(), m = M2();
+      paint(P10 ? P10.o : cur.map((s) => mapped(s, inverse(m))), m, x.strokeStyle, true, "", g);
       g(x);
     },
     fillRect(a, b, w, h) {
@@ -9182,31 +9182,38 @@ function layoutSheets(d, o) {
     }
   } }));
 }
+var scales = (L8, wide) => typeof wide === "function" ? (p) => wide(p) * MM / p.w : /* @__PURE__ */ ((k) => () => k)(wide * MM / Math.max(...L8.map((p) => p.w)));
 function boardSheets(L8, wide) {
-  const s = wide * MM / Math.max(...L8.map((p) => p.w));
-  return L8.map((p) => ({ w: p.w * s, h: p.h * s, name: p.name, pieces: [p], async draw(job, pg) {
-    const b = job.o.bleed ? job.o.bleedBy || 0 : 0;
-    if (p.bg && b) {
-      const g = p.bg.map((v) => v * 255);
+  const k = scales(L8, wide);
+  return L8.map((p) => {
+    const s = k(p);
+    return { w: p.w * s, h: p.h * s, name: p.name, pieces: [p], async draw(job, pg) {
+      const b = job.o.bleed ? job.o.bleedBy || 0 : 0;
+      if (p.bg && b) {
+        const g = p.bg.map((v) => v * 255);
+        pg.put("q");
+        if (p.bg[3] < 1) pg.gs(p.bg[3]);
+        pg.put(`${job.rgb(g)} ${f(-b)} ${f(-b)} ${f(p.w * s + b * 2)} ${f(p.h * s + b * 2)} re f Q`);
+      }
       pg.put("q");
-      if (p.bg[3] < 1) pg.gs(p.bg[3]);
-      pg.put(`${job.rgb(g)} ${f(-b)} ${f(-b)} ${f(p.w * s + b * 2)} ${f(p.h * s + b * 2)} re f Q`);
-    }
-    pg.put("q");
-    pg.cm([s, 0, 0, s, 0, 0]);
-    await piece(job, pg, p.bg && b && p.bg[3] === 1 ? { ...p, bg: null } : p, s);
-    pg.put("Q");
-  } }));
+      pg.cm([s, 0, 0, s, 0, 0]);
+      await piece(job, pg, p.bg && b && p.bg[3] === 1 ? { ...p, bg: null } : p, s);
+      pg.put("Q");
+    } };
+  });
 }
-function paintSheets(L8, wide) {
-  const s = wide * MM / Math.max(...L8.map((p) => p.w));
-  return L8.map((c) => ({ w: c.w * s, h: c.h * s, name: c.name, async draw(job, pg) {
-    const q = flatten2(c);
-    pg.put("q");
-    pg.cm([s, 0, 0, s, 0, 0]);
-    await picture2(job, pg, { w: c.w, h: c.h, px: true, draw: (x) => x.drawImage(q, 0, 0) }, null, s, [0, 0, c.w, c.h]);
-    pg.put("Q");
-  } }));
+function paintSheets(L8, wide, inside = 0) {
+  const k = scales(L8, wide);
+  return L8.map((c) => {
+    const s = inside ? (k(c) * c.w + inside * 2) / c.w : k(c);
+    return { w: c.w * s - inside * 2, h: c.h * s - inside * 2, name: c.name, async draw(job, pg) {
+      const q = flatten2(c);
+      pg.put("q");
+      pg.cm([s, 0, 0, s, -inside, -inside]);
+      await picture2(job, pg, { w: c.w, h: c.h, px: true, draw: (x) => x.drawImage(q, 0, 0) }, null, s, [0, 0, c.w, c.h]);
+      pg.put("Q");
+    } };
+  });
 }
 function check(d, o) {
   const out = [], all3 = /* @__PURE__ */ new Map(), want = new Set(range2(o.pages, d.pages.length)), b = o.bleed ? d.bleed : 0;
@@ -9240,10 +9247,27 @@ function check(d, o) {
   return out.sort((x, y) => y.bad - x.bad || (x.page ?? 999) - (y.page ?? 999));
 }
 
+// src/paper.js
+import { P as P6, checkpoint as checkpoint3, changed } from "/js/core/doc.js";
+var KEY = "ladle-print-paper";
+var paper = () => ({ show: false, bleed: 3, inside: true, ...P6.doc?.plugins?.[KEY] || {}, mm: { ...P6.doc?.plugins?.[KEY]?.mm || {} } });
+var mmOf = (q) => paper().mm[q.id] || 210;
+function setPaper(o) {
+  const now = paper(), next = { ...now, ...o, mm: { ...now.mm, ...o.mm || {} } };
+  if (JSON.stringify(now) === JSON.stringify(next)) return;
+  checkpoint3();
+  (P6.doc.plugins ||= {})[KEY] = next;
+  changed();
+}
+function paperOf(q, { wide = mmOf(q), bleed = paper().bleed, inside = false } = {}) {
+  const mm2 = (wide + (inside ? bleed * 2 : 0)) / q.w;
+  return { mm: mm2, w: wide, h: q.h * mm2 - (inside ? bleed * 2 : 0), b: bleed / mm2 };
+}
+
 // src/exportui.js
 import { $ as $4, $$ as $$4, esc as esc4, NATIVE, pickFile as pickFile2, download, SET as SET2, setSetting } from "/js/ui.js";
 import { ic as ic5 } from "/js/icons.js";
-import { P as P6 } from "/js/core/doc.js";
+import { P as P7 } from "/js/core/doc.js";
 var L5 = null;
 var T5 = null;
 var goTo = null;
@@ -9252,21 +9276,24 @@ function initPdf(ladle, words3, go) {
   T5 = words3;
   goTo = go;
 }
-var boards = () => P6.doc.pieces.filter((p) => !p.pat);
-var paints = () => P6.doc.canvases.filter((c) => !c.pat);
+var boards = () => P7.doc.pieces.filter((p) => !p.pat);
+var paints = () => P7.doc.canvases.filter((c) => !c.pat);
 async function openPdf() {
   const ws = L5.workspace(), can = { layout: !!D(), boards: boards().length > 0, paints: paints().length > 0 }, v = { ...DEFAULTS, ...SET2.printPdf || {}, pages: "" };
   let what = ws === "print" && can.layout || !can.boards && !can.paints ? "layout" : ws === "raster" && can.paints ? "paints" : can.boards ? "boards" : "paints", names = await profileNames(), notes = null, busy = false;
   if (!can[what]) return L5.toast(T5("no_layout"), "warn");
   if (!names.includes(v.profile)) v.profile = "";
-  v.bleedMm ??= 3;
-  const pick3 = { boards: /* @__PURE__ */ new Set([P6.cur && boards().some((p) => p.id === P6.cur) ? P6.cur : boards()[0]?.id]), paints: /* @__PURE__ */ new Set([P6.canvas && paints().some((p) => p.id === P6.canvas) ? P6.canvas : paints()[0]?.id]) }, m = $4("#askModal"), close2 = () => {
+  const pp = paper();
+  v.bleedMm = pp.bleed;
+  v.inside = pp.inside;
+  const mm2 = new Map([...boards(), ...paints()].map((q) => [q.id, pp.mm[q.id] || 210]));
+  const pick3 = { boards: /* @__PURE__ */ new Set([P7.cur && boards().some((p) => p.id === P7.cur) ? P7.cur : boards()[0]?.id]), paints: /* @__PURE__ */ new Set([P7.canvas && paints().some((p) => p.id === P7.canvas) ? P7.canvas : paints()[0]?.id]) }, m = $4("#askModal"), close2 = () => {
     m.classList.remove("open");
     m.innerHTML = "";
     m.onkeydown = m.onmousedown = null;
   };
   m.classList.add("open");
-  const ck2 = (k, off = false) => `<label class="ck"><input type="checkbox" data-k="${k}" ${v[k] && !off ? "checked" : ""} ${off ? "disabled" : ""}> ${esc4(T5({ marks: "x_marks", register: "x_reg", bars: "x_bars", info: "x_info", black: "x_black", slug: "x_slug", spreads: "x_spreads" }[k]))}</label>`, num2 = (k, t, tip = "") => `<label title="${esc4(tip)}"><span>${esc4(T5(t))}</span><input type="number" min="0" data-k="${k}" value="${v[k]}"></label>`, sel = (k, t, O) => `<label><span>${esc4(T5(t))}</span><select data-k="${k}">${O.map(([a, b]) => `<option value="${esc4(a)}" ${String(v[k]) === String(a) ? "selected" : ""}>${esc4(b)}</option>`).join("")}</select></label>`;
+  const ck2 = (k, off = false) => `<label class="ck"><input type="checkbox" data-k="${k}" ${v[k] && !off ? "checked" : ""} ${off ? "disabled" : ""}> ${esc4(T5({ marks: "x_marks", register: "x_reg", bars: "x_bars", inside: "x_inside", info: "x_info", black: "x_black", slug: "x_slug", spreads: "x_spreads" }[k]))}</label>`, num2 = (k, t, tip = "") => `<label title="${esc4(tip)}"><span>${esc4(T5(t))}</span><input type="number" min="0" data-k="${k}" value="${v[k]}"></label>`, sel = (k, t, O) => `<label><span>${esc4(T5(t))}</span><select data-k="${k}">${O.map(([a, b]) => `<option value="${esc4(a)}" ${String(v[k]) === String(a) ? "selected" : ""}>${esc4(b)}</option>`).join("")}</select></label>`;
   const checks = () => {
     const C = [];
     if (what === "layout") {
@@ -9284,9 +9311,10 @@ async function openPdf() {
       }
     } else if (what === "paints" && v.press) {
       for (const c of paints().filter((q) => pick3.paints.has(q.id))) {
-        const n = Math.round(c.w / (v.wide / 25.4));
+        const k = paperOf(c, { wide: mm2.get(c.id), bleed: v.bleedMm, inside: v.inside }), n = Math.round(25.4 / k.mm);
+        if (k.h <= 0) C.push({ bad: true, t: `${c.name}: ${T5("g_small")}` });
         if (n < v.min) C.push({ bad: n < v.min / 2, t: `${c.name}: ${T5("k_dpi", { v: n })}` });
-        if (v.bleedMm > 0) C.push({ t: T5("k_paint", { v: c.name }) });
+        if (v.bleedMm > 0 && !v.inside) C.push({ t: T5("k_paint", { v: c.name }) });
       }
     }
     return C.sort((a, b) => !!b.bad - !!a.bad);
@@ -9295,7 +9323,7 @@ async function openPdf() {
   const draw3 = () => {
     const lay2 = what === "layout", A2 = lay2 ? [] : what === "boards" ? boards() : paints(), d = D();
     m.innerHTML = `<div class="mini prx"><b>${esc4(T5("x_title"))}</b><div class="prb"><div class="two"><div class="prg" style="grid-template-columns:1fr">${`<label><span>${esc4(T5("x_what"))}</span><select data-what>${["layout", "boards", "paints"].filter((k) => can[k]).map((k) => `<option value="${k}" ${k === what ? "selected" : ""}>${esc4(T5("x_" + k))}</option>`).join("")}</select></label>`}<label><span>${esc4(T5("x_for"))}</span><select data-k="press"><option value="1" ${v.press ? "selected" : ""}>${esc4(T5("x_press"))}</option><option value="" ${v.press ? "" : "selected"}>${esc4(T5("x_screen"))}</option></select></label>
-    ${lay2 ? `<label><span>${esc4(T5("x_pages"))}</span><input data-k="pages" value="${esc4(v.pages)}" placeholder="${esc4(T5("x_all"))} \xB7 1-4, 7"></label>${d.facing ? ck2("spreads") : ""}` : `<div class="prck" style="margin:0">${A2.map((p) => `<label class="ck"><input type="checkbox" data-pick="${p.id}" ${pick3[what].has(p.id) ? "checked" : ""}> ${esc4(p.name)} <span class="muted">${p.w} \xD7 ${p.h}</span></label>`).join("")}</div>${num2("wide", "x_wide", T5("x_wide_tip"))}`}
+    ${lay2 ? `<label><span>${esc4(T5("x_pages"))}</span><input data-k="pages" value="${esc4(v.pages)}" placeholder="${esc4(T5("x_all"))} \xB7 1-4, 7"></label>${d.facing ? ck2("spreads") : ""}` : `<div class="prck" style="margin:0">${A2.map((p) => `<label class="ck"><input type="checkbox" data-pick="${p.id}" ${pick3[what].has(p.id) ? "checked" : ""}> ${esc4(p.name)} <span class="muted grow">${p.w} \xD7 ${p.h} px</span><input type="number" data-mm="${p.id}" min="1" step="any" value="${+mm2.get(p.id).toFixed(2)}" title="${esc4(T5("x_wide"))}" style="width:72px"> <span class="muted">mm</span></label>`).join("")}</div>${what === "paints" ? ck2("inside") : ""}`}
     </div><div>${v.press ? `<div class="prg">${`<label><span>${esc4(T5("x_colour"))}</span><select data-k="profile"><option value="">${esc4(FOGRA)}</option>${names.map((q) => `<option ${q === v.profile ? "selected" : ""}>${esc4(q)}</option>`).join("")}<option value="+">${esc4(T5("x_load"))}</option></select></label>`}${sel("intent", "x_intent", [[1, T5("x_rel")], [0, T5("x_per")]])}</div>${ck2("black")}` : ""}<div class="prg">${lay2 ? "" : num2("bleedMm", "x_bleed")}</div>${v.press ? `<div class="prg">${ck2("marks")}${ck2("register", !v.marks)}${ck2("bars", !v.marks)}${ck2("info", !v.marks)}${lay2 && d.slug > 0 ? ck2("slug") : ""}</div>` : ""}<div class="sect sm">${esc4(T5("x_pics"))}</div><div class="prg">${num2("max", "x_max")}${v.press ? num2("min", "x_min") : ""}${sel("quality", "x_q", [[80, T5("x_q80")], [92, T5("x_q92")], [100, T5("x_q100")]])}</div></div></div>
     <div class="sect sm">${esc4(T5(notes ? "x_notes" : "x_check"))}</div><div class="prck" data-list>${notes || list(checks())}</div></div><div class="row end"><span class="muted grow" data-say></span><button data-x>${esc4(T5(notes ? "done" : "cancel"))}</button><button class="primary" data-go_>${ic5("download", 14)} ${esc4(T5("x_go"))}</button></div></div>`;
     wire2();
@@ -9321,11 +9349,17 @@ async function openPdf() {
       }
       v[k] = i.type === "checkbox" ? i.checked : k === "press" ? !!i.value : i.type === "number" || /intent|quality/.test(k) ? Math.max(0, +i.value || 0) : i.value;
       if (k === "max") v.max = Math.max(36, v.max);
-      if (k === "wide") v.wide = Math.max(5, v.wide);
       if (/press|marks/.test(k)) draw3();
-      else if (/pages|min|wide|bleedMm/.test(k)) $4("[data-list]", m).innerHTML = list(checks());
+      else if (/pages|min|inside|bleedMm/.test(k)) $4("[data-list]", m).innerHTML = list(checks());
       jumps();
     };
+    for (const i of $$4("[data-mm]", m)) {
+      i.onchange = () => {
+        mm2.set(i.dataset.mm, Math.max(1, +i.value || 210));
+        $4("[data-list]", m).innerHTML = list(checks());
+        jumps();
+      };
+    }
     for (const i of $$4("[data-pick]", m)) i.onchange = () => {
       i.checked ? pick3[what].add(i.dataset.pick) : pick3[what].delete(i.dataset.pick);
       $4("[data-list]", m).innerHTML = list(checks());
@@ -9357,16 +9391,18 @@ async function openPdf() {
     if (busy) return;
     const d = D(), L_ = what === "boards" ? boards() : paints(), some = L_.filter((p) => pick3[what]?.has(p.id));
     if (what !== "layout" && !some.length) return L5.toast(T5("x_none"), "warn");
-    const { pages: _, ...keep2 } = v;
-    void _;
+    if (what === "paints" && v.inside && some.some((q) => paperOf(q, { wide: mm2.get(q.id), bleed: v.bleedMm, inside: true }).h <= 0)) return L5.toast(T5("g_small"), "warn");
+    const { pages: _, bleedMm: _b, inside: _i, ...keep2 } = v;
+    void _, _b, _i;
     setSetting("printPdf", keep2);
-    const title = P6.doc.name || "Ladle", name = (what === "layout" || some.length > 1 ? title : some[0].name).replace(/[\\/:*?"<>|]/g, "-") + ".pdf", to = NATIVE ? await NATIVE.dialog({ mode: "save", title: T5("x_title"), name, filters: [{ name: "PDF", ext: ["pdf"] }] }) : name;
+    if (what !== "layout") setPaper({ bleed: v.bleedMm, ...what === "paints" ? { inside: v.inside } : {}, mm: Object.fromEntries(some.map((q) => [q.id, mm2.get(q.id)])) });
+    const title = P7.doc.name || "Ladle", name = (what === "layout" || some.length > 1 ? title : some[0].name).replace(/[\\/:*?"<>|]/g, "-") + ".pdf", to = NATIVE ? await NATIVE.dialog({ mode: "save", title: T5("x_title"), name, filters: [{ name: "PDF", ext: ["pdf"] }] }) : name;
     if (!to) return;
     busy = true;
     for (const q of $$4("input,select,button", m)) q.disabled = true;
     const say = $4("[data-say]", m);
     try {
-      const o = { ...v, title, bleedBy: what === "layout" ? d.bleed : v.bleedMm * MM, slugBy: what === "layout" ? d.slug : 0, bleed: true }, sheets = what === "layout" ? layoutSheets(d, o) : what === "boards" ? boardSheets(some, v.wide) : paintSheets(some, v.wide), r = await makePdf(sheets, o, (k) => {
+      const o = { ...v, title, bleedBy: what === "layout" ? d.bleed : v.bleedMm * MM, slugBy: what === "layout" ? d.slug : 0, bleed: true }, sheets = what === "layout" ? layoutSheets(d, o) : what === "boards" ? boardSheets(some, (q) => mm2.get(q.id)) : paintSheets(some, (q) => mm2.get(q.id), v.inside ? v.bleedMm * MM : 0), r = await makePdf(sheets, o, (k) => {
         say.textContent = T5("x_working", { n: Math.round(k * 100) });
       }), path = /\.pdf$/i.test(to) ? to : to + ".pdf";
       window.__pdf = r.bytes;
@@ -9392,7 +9428,7 @@ async function openPdf() {
 }
 
 // src/import.js
-import { checkpoint as checkpoint3, P as P7, ASSETS as ASSETS5 } from "/js/core/doc.js";
+import { checkpoint as checkpoint4, P as P8, ASSETS as ASSETS5 } from "/js/core/doc.js";
 import { ic as ic6 } from "/js/icons.js";
 import { decode, unzip as unzip2 } from "/js/io/ladl.js";
 import { pickFile as pickFile3, $ as $5, esc as esc5, NATIVE as NATIVE2 } from "/js/ui.js";
@@ -9444,11 +9480,11 @@ function readIdml(files, ink) {
   const notes = /* @__PURE__ */ new Map(), note = (k, n = 1) => {
     notes.set(k, (notes.get(k) || 0) + n);
   };
-  const parts = (tag) => kids(dm).filter((e) => e.localName === tag && e.getAttribute("src")).map((e) => xml(e.getAttribute("src"))).filter(Boolean), one = (tag) => parts(tag)[0] || dm, pref = one("Preferences"), P9 = all2(pref, "DocumentPreference")[0], A2 = (k, v = 0) => {
-    const n = +P9?.getAttribute(k);
+  const parts = (tag) => kids(dm).filter((e) => e.localName === tag && e.getAttribute("src")).map((e) => xml(e.getAttribute("src"))).filter(Boolean), one = (tag) => parts(tag)[0] || dm, pref = one("Preferences"), P10 = all2(pref, "DocumentPreference")[0], A2 = (k, v = 0) => {
+    const n = +P10?.getAttribute(k);
     return Number.isFinite(n) ? n : v;
   };
-  const facing = yes(P9?.getAttribute("FacingPages")), W3 = A2("PageWidth", 595), H = A2("PageHeight", 842), g = all2(pref, "GridPreference")[0];
+  const facing = yes(P10?.getAttribute("FacingPages")), W3 = A2("PageWidth", 595), H = A2("PageHeight", 842), g = all2(pref, "GridPreference")[0];
   const d = { v: 1, w: W3, h: H, facing, bleed: Math.max(0, ...["Top", "Bottom", "InsideOrLeft", "OutsideOrRight"].map((k) => A2(`DocumentBleed${k}Offset`))), slug: Math.max(0, ...["SlugTop", "SlugBottom", "SlugInsideOrLeft", "SlugRightOrOutside"].map((k) => A2(k + "Offset"))), grid: { start: +g?.getAttribute("BaselineStart") || 36, step: +g?.getAttribute("BaselineDivision") || 12 }, parents: [], pages: [], stories: {}, styles: { para: [], char: [] }, assets: [] };
   const SW = /* @__PURE__ */ new Map(), cmyk = (space, v) => {
     const n = nums(v);
@@ -10182,7 +10218,7 @@ async function picture3(bytes, name) {
   return { bytes, ext, img, w: img.naturalWidth || 256, h: img.naturalHeight || 256 };
 }
 function putWanted(it) {
-  const w = it.want, a = P7.doc.assets[it.src?.asset];
+  const w = it.want, a = P8.doc.assets[it.src?.asset];
   delete it.want;
   if (!w?.w || !a) return fitPicture(it);
   it.ps = w.w / a.w;
@@ -10192,7 +10228,7 @@ function putWanted(it) {
 var keep = (q, name) => {
   const id = nid("i");
   ASSETS5.set(id, { bytes: q.bytes, img: q.img });
-  P7.doc.assets[id] = { name: name.replace(/\.\w+$/, ""), ext: q.ext, w: q.w, h: q.h };
+  P8.doc.assets[id] = { name: name.replace(/\.\w+$/, ""), ext: q.ext, w: q.w, h: q.h };
   return id;
 };
 var stem = (s) => s.toLowerCase().normalize("NFC").replace(/\.\w+$/, "");
@@ -10262,7 +10298,7 @@ async function openIdml(file2 = null) {
   }
   if (X2.D()?.pages.length && !await L6.ask(T6("i_title"), [{ type: "note", label: T6("i_replace") }], T6("i_go"))) return;
   const { d, pics, fonts, notes } = r;
-  checkpoint3();
+  checkpoint4();
   const from = NATIVE2?.pathForFile?.(file2) || "", dir = from.replace(/[\\/][^\\/]*$/, ""), sep = from.includes("\\") ? "\\" : "/", got = /* @__PURE__ */ new Map(), lost = /* @__PURE__ */ new Map(), unable = /* @__PURE__ */ new Set();
   for (const p of pics) {
     const key2 = p.data ? p : p.uri;
@@ -10346,7 +10382,7 @@ var commit = () => {
 };
 var act = {
   make(o) {
-    checkpoint4();
+    checkpoint5();
     const d = newLayout(o);
     addPages(d, o.pages);
     L7.data(d);
@@ -10423,7 +10459,7 @@ var act = {
   async fonts(family) {
     const A2 = (await localFonts()).filter((f2) => f2.family === family);
     if (!A2.length) return false;
-    checkpoint4();
+    checkpoint5();
     try {
       await bringFonts(D4(), A2);
     } catch (e) {
@@ -10446,7 +10482,7 @@ async function bring(file2, id = null, at3 = null) {
   const k = nid("i");
   ASSETS6.set(k, { bytes, img });
   change((d) => {
-    P8.doc.assets[k] = { name: file2.name.replace(/\.\w+$/, ""), ext, w: img.naturalWidth || 256, h: img.naturalHeight || 256 };
+    P9.doc.assets[k] = { name: file2.name.replace(/\.\w+$/, ""), ext, w: img.naturalWidth || 256, h: img.naturalHeight || 256 };
     let it = id && findItem(d, id)[0];
     if (!it) {
       const p = PL().find((q) => q.i === current()) || PL()[0], a = area(d, p), w = Math.min(a.w, img.naturalWidth || 256), h = w * (img.naturalHeight || 1) / (img.naturalWidth || 1);
@@ -10685,7 +10721,7 @@ async function start(ladle, words3, boxes) {
       return;
     }
     if (v) {
-      P8.sel.length && P8.sel.splice(0) && ladle.emit("select");
+      P9.sel.length && P9.sel.splice(0) && ladle.emit("select");
     } else {
       endEdit();
       close();
