@@ -22,6 +22,11 @@ Pick a layout, give it your text and pictures, and export a PDF for the print sh
 
 </div>
 
+## Video
+
+https://github.com/user-attachments/assets/0d69390b-3343-4bed-9f61-709ee37caf70
+
+
 <br>
 
 > [!NOTE]
